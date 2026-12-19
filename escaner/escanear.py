@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Escáner de segmentos desconectados del mapa de Waze en México.
+
+Corre aparte del escáner del panel (otro repositorio, otro horario, otros datos) para
+que nada de lo que pase aquí lo afecte. Lee el mapa igual que él: sin sesión, con el
+modo práctica del editor (sandbox=true), una celda a la vez y con pausa.
+
+Un segmento está DESCONECTADO cuando ninguno de sus dos extremos toca a otro segmento.
+Waze lo dice solo: cada nodo trae la lista completa de los segmentos que llegan a él
+(segIDs), aunque esos segmentos no vengan en la respuesta. Si en los dos nodos del
+segmento la lista es él mismo y nadie más, está suelto.
+
+Solo se miran las vías por las que se maneja. Los senderos, andadores, escaleras, vías
+de tren y pistas van sueltos a propósito: en una sola celda de Guadalajara salieron 37
+y ninguno era un error.
+
+Uso:  python escaner/escanear.py --minutos 100
+"""
+import argparse
+import gzip
+import json
+import math
+import os
+import sys
+import time
+from datetime import datetime, timezone
+
+try:
+    import requests
+except ImportError:
+    print("Falta la librería 'requests' (pip install requests)", file=sys.stderr)
+    sys.exit(1)
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GEOJSON = os.path.join(BASE, "escaner", "mx_estados.geojson")
+ORDEN = os.path.join(BASE, "estado", "orden.json.gz")     # qué celdas y en qué orden (no cambia)
+AVANCE = os.path.join(BASE, "estado", "avance.json")      # por dónde va y lo que ha encontrado
+# Las celdas que salieron vacías se recuerdan fuera del repositorio (caché de Actions),
+# para no engordarlo: si se pierde, solo se vuelven a pedir.
+MEM_VACIAS = os.environ.get("MEMORIA_VACIAS", "").strip()
+SALIDA = os.path.join(BASE, "datos", "desconectados.json")
+
+# La misma malla del panel: así una celda de aquí es la misma celda de allá.
+BBOX_MX = [-118.45, 14.5, -86.65, 32.75]
+CELDA = 0.06
+MARGEN = 0.002
+# El panel publica cuántos segmentos vio en cada celda. Con eso se empieza por las
+# celdas que sí tienen calles y se dejan para después las vacías.
+CELDAS_PANEL = "https://raw.githubusercontent.com/velezsan/panel-velezss-waze/main/docs/data/celdas.json"
+
+ENDPOINTS = {
+    "row": "https://www.waze.com/row-Descartes/app/Features",
+    "usa": "https://www.waze.com/Descartes/app/Features",
+}
+EDITOR = {"row": "https://www.waze.com/editor?env=row", "usa": "https://www.waze.com/editor?env=usa"}
+HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"),
+    "Accept": "application/json, text/javascript, */*; q=0.01",
+    "Accept-Language": "es-MX,es;q=0.9,en;q=0.8",
+    "Referer": "https://www.waze.com/editor",
+    "X-Requested-With": "XMLHttpRequest",
+}
+# Las vías por las que se maneja. Solo se piden esas: el nodo dice con quién conecta
+# aunque el vecino sea de otro tipo y no venga en la respuesta.
+TIPOS = {
+    1: "Calle", 2: "Avenida principal", 3: "Autopista", 4: "Rampa", 6: "Carretera mayor",
+    7: "Carretera menor", 8: "Terracería", 15: "Ferry", 17: "Camino privado",
+    20: "Camino de estacionamiento", 22: "Callejón",
+}
+TIPOS_PEDIDOS = ",".join(str(t) for t in sorted(TIPOS))
+
+# Freno para Waze: segundos mínimos entre una petición y la siguiente.
+RITMO = float(os.environ.get("SEG_ENTRE_PETICIONES", "8") or 8)
+# La franja de la frontera norte vive en dos servidores; ahí se pregunta a los dos.
+FRANJA_GRADOS = 0.6
+PAIS_MX = 145            # el número de México en Waze
+VACIAS_CADA = 5          # una celda sin segmentos se vuelve a mirar cada tantas vueltas
+MAX_FALLOS_SEGUIDOS = 8
+
+FRONTERA_USA = [
+    (-117.13, 32.54), (-114.72, 32.72), (-111.07, 31.33), (-108.21, 31.33),
+    (-108.21, 31.78), (-106.53, 31.79), (-104.92, 30.61), (-104.40, 29.57),
+    (-103.11, 29.03), (-102.40, 29.85), (-101.40, 29.77), (-100.96, 29.35),
+    (-99.51, 27.60), (-99.11, 26.42), (-98.20, 26.06), (-97.14, 25.87),
+]
+ALIAS_ESTADOS = {
+    "veracruz de ignacio de la llave": "Veracruz", "coahuila de zaragoza": "Coahuila",
+    "michoacan de ocampo": "Michoacán", "michoacán de ocampo": "Michoacán",
+    "queretaro de arteaga": "Querétaro", "querétaro de arteaga": "Querétaro",
+    "estado de mexico": "México", "estado de méxico": "México",
+    "distrito federal": "Ciudad de México", "mexico city": "Ciudad de México",
+}
+
+
+def log(msg):
+    print(f"[{datetime.now(timezone.utc).strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def ahora_iso():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+
+
+def distancia_a_frontera(lon, lat):
+    """Distancia aproximada (en grados) del punto a la frontera con EUA."""
+    mejor = 1e9
+    for (x1, y1), (x2, y2) in zip(FRONTERA_USA, FRONTERA_USA[1:]):
+        dx, dy = x2 - x1, y2 - y1
+        den = dx * dx + dy * dy
+        t = 0.0 if den == 0 else max(0.0, min(1.0, ((lon - x1) * dx + (lat - y1) * dy) / den))
+        d = math.hypot(lon - (x1 + t * dx), lat - (y1 + t * dy))
+        mejor = min(mejor, d)
+    return mejor
+
+
+class EstadosMX:
+    """En qué estado de México cae una coordenada (o en ninguno)."""
+
+    def __init__(self, ruta):
+        with open(ruta, encoding="utf-8") as f:
+            gj = json.load(f)
+        self.estados = []
+        for ft in gj.get("features", []):
+            nombre = ft.get("properties", {}).get("name", "")
+            geom = ft.get("geometry", {})
+            polis = [geom["coordinates"]] if geom.get("type") == "Polygon" else geom.get("coordinates", [])
+            anillos = []
+            for poli in polis:
+                if poli:
+                    a = poli[0]
+                    xs, ys = [p[0] for p in a], [p[1] for p in a]
+                    anillos.append((min(xs), min(ys), max(xs), max(ys), a))
+            self.estados.append((nombre, anillos))
+
+    @staticmethod
+    def _dentro(lon, lat, anillo):
+        dentro, j = False, len(anillo) - 1
+        for i in range(len(anillo)):
+            xi, yi = anillo[i][0], anillo[i][1]
+            xj, yj = anillo[j][0], anillo[j][1]
+            if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+                dentro = not dentro
+            j = i
+        return dentro
+
+    def estado_de(self, lon, lat):
+        """Nombre del estado, o '' si el punto no cae dentro de ninguno."""
+        for nombre, anillos in self.estados:
+            for (x1, y1, x2, y2, a) in anillos:
+                if x1 <= lon <= x2 and y1 <= lat <= y2 and self._dentro(lon, lat, a):
+                    return nombre
+        return ""
+
+    def nombres(self):
+        return {n for n, _a in self.estados}
+
+
+# ------------------------------------------------------------------ la malla
+LON1, LAT1, LON2, LAT2 = BBOX_MX
+COLS = max(1, math.ceil((LON2 - LON1) / CELDA))
+FILAS = max(1, math.ceil((LAT2 - LAT1) / CELDA))
+
+
+def bbox_de(idx):
+    f, c = divmod(idx, COLS)
+    x1, y1 = LON1 + c * CELDA, LAT1 + f * CELDA
+    return [x1 - MARGEN, y1 - MARGEN, min(x1 + CELDA, LON2) + MARGEN, min(y1 + CELDA, LAT2) + MARGEN]
+
+
+def celdas_de_mexico(estados):
+    """Las celdas de la malla que tocan algún estado (nueve puntos de prueba por celda)."""
+    out = []
+    for idx in range(COLS * FILAS):
+        f, c = divmod(idx, COLS)
+        x1, y1 = LON1 + c * CELDA, LAT1 + f * CELDA
+        x2, y2 = x1 + CELDA, y1 + CELDA
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        if any(estados.estado_de(px, py) for px, py in
+               ((mx, my), (x1, y1), (x2, y1), (x1, y2), (x2, y2), (mx, y1), (mx, y2), (x1, my), (x2, my))):
+            out.append(idx)
+    return out
+
+
+# ------------------------------------------------------------------ Waze
+class Bloqueo(Exception):
+    """Waze contestó 401, 403 o 429: hay que parar y no insistir."""
+
+
+class AreaGrande(Exception):
+    pass
+
+
+_ultima = [0.0]
+
+
+def nueva_sesion(env):
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    try:  # la página del editor en modo práctica deja las cookies que hacen falta
+        s.get(EDITOR[env], timeout=30)
+    except requests.RequestException:
+        pass
+    return s
+
+
+def pedir(sesion, env, bbox):
+    falta = RITMO - (time.time() - _ultima[0])
+    if falta > 0:
+        time.sleep(falta)
+    _ultima[0] = time.time()
+    r = sesion.get(ENDPOINTS[env], timeout=90, params={
+        "bbox": ",".join(f"{v:.6f}" for v in bbox), "language": "es", "v": "2", "apiV2": "true",
+        "roadTypes": TIPOS_PEDIDOS, "zoomLevel": "17", "sandbox": "true"})
+    texto = r.text[:400]
+    if r.status_code in (401, 403, 429):
+        raise Bloqueo(f"HTTP {r.status_code}: {texto[:120]}")
+    bajo = texto.lower()
+    if r.status_code == 400 or "exceed" in bajo or "maximum" in bajo:
+        raise AreaGrande(texto[:200])
+    r.raise_for_status()
+    data = r.json()
+    if isinstance(data, dict) and "error" in data:
+        err = str(data["error"])
+        if any(p in err.lower() for p in ("area", "exceed", "large")):
+            raise AreaGrande(err[:200])
+        raise RuntimeError(err[:200])
+    return data
+
+
+def pedir_partiendo(sesion, env, bbox, cuenta, prof=0):
+    """Pide un bbox; si Waze dice que es muy grande, lo parte en cuatro. Devuelve respuestas."""
+    try:
+        d = pedir(sesion, env, bbox)
+        cuenta["pet"] += 1
+        return [d]
+    except AreaGrande:
+        cuenta["pet"] += 1
+        if prof >= 4:
+            return []
+        x1, y1, x2, y2 = bbox
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        out = []
+        for sub in ([x1, y1, mx, my], [mx, y1, x2, my], [x1, my, mx, y2], [mx, my, x2, y2]):
+            out.extend(pedir_partiendo(sesion, env, sub, cuenta, prof + 1))
+        return out
+
+
+def objetos(data, clave):
+    v = data.get(clave)
+    if isinstance(v, dict):
+        v = v.get("objects", [])
+    return v if isinstance(v, list) else []
+
+
+def punto_medio(coords):
+    """El punto que deja la mitad del largo del segmento de cada lado."""
+    pts = [(float(p[0]), float(p[1])) for p in coords]
+    if len(pts) == 1:
+        return pts[0]
+    cos_lat = math.cos(math.radians(pts[0][1])) or 1.0
+    tramos = [math.hypot((b[0] - a[0]) * cos_lat, b[1] - a[1]) for a, b in zip(pts, pts[1:])]
+    total = sum(tramos)
+    if total <= 0:
+        return pts[0]
+    meta, andado = total / 2.0, 0.0
+    for (a, b), largo in zip(zip(pts, pts[1:]), tramos):
+        if andado + largo >= meta:
+            f = (meta - andado) / largo if largo else 0.0
+            return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        andado += largo
+    return pts[-1]
+
+
+def fecha_corta(ms):
+    if isinstance(ms, (int, float)) and ms > 0:
+        try:
+            return datetime.fromtimestamp(ms / 1000, timezone.utc).strftime("%Y-%m-%d")
+        except (ValueError, OSError, OverflowError):
+            return ""
+    return ms[:10] if isinstance(ms, str) and len(ms) >= 10 else ""
+
+
+def desconectados(data, env):
+    """Los segmentos de una respuesta que no tocan a ningún otro. Devuelve (lista, cuántos segmentos había)."""
+    segs = objetos(data, "segments")
+    nodos = {n.get("id"): n for n in objetos(data, "nodes")}
+    calles = {s.get("id"): s for s in objetos(data, "streets")}
+    ciudades = {c.get("id"): c for c in objetos(data, "cities")}
+    estados = {e.get("id"): e for e in objetos(data, "states")}
+    usuarios = {u.get("id"): (u.get("userName") or "") for u in objetos(data, "users")}
+    out = []
+    for seg in segs:
+        sid = seg.get("id")
+        if sid is None or seg.get("roadType") not in TIPOS:
+            continue
+        suelto = True
+        for k in ("fromNodeID", "toNodeID"):
+            nodo = nodos.get(seg.get(k))
+            # sin el nodo no se puede saber: lo decidirá la celda donde sí venga
+            if not nodo or not isinstance(nodo.get("segIDs"), list) or any(x != sid for x in nodo["segIDs"]):
+                suelto = False
+                break
+        if not suelto:
+            continue
+        coords = (seg.get("geometry") or {}).get("coordinates") or []
+        if not coords:
+            continue
+        try:
+            lon, lat = punto_medio(coords)
+        except (TypeError, ValueError, IndexError):
+            continue
+        calle = calles.get(seg.get("primaryStreetID")) or {}
+        ciudad = ciudades.get(calle.get("cityID")) or {}
+        est = estados.get(ciudad.get("stateID")) or {}
+        edo = est.get("name") or ""
+        if seg.get("updatedOn"):
+            quien, cuando = seg.get("updatedBy"), seg.get("updatedOn")
+        else:
+            quien, cuando = seg.get("createdBy"), seg.get("createdOn")
+        lr = seg.get("lockRank")
+        out.append({
+            "id": sid, "env": env, "lon": round(lon, 6), "lat": round(lat, 6),
+            "rt": seg.get("roadType"), "m": int(seg.get("length") or 0),
+            "nom": "" if calle.get("isEmpty") else (calle.get("name") or "").strip()[:80],
+            "ciu": "" if ciudad.get("isEmpty") else (ciudad.get("name") or "").strip()[:60],
+            "edo": edo.strip(), "pais": est.get("countryID"),
+            "ed": (usuarios.get(quien) or "")[:40], "ef": fecha_corta(cuando),
+            "lk": (lr + 1) if isinstance(lr, int) else 1,
+        })
+    return out, len(segs)
+
+
+# ------------------------------------------------------------------ memoria
+def leer_json(ruta, vacio):
+    try:
+        abre = gzip.open if ruta.endswith(".gz") else open
+        with abre(ruta, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return vacio
+
+
+def escribir_json(ruta, dato):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    tmp = ruta + ".tmp"
+    abre = gzip.open if ruta.endswith(".gz") else open
+    with abre(tmp, "wt", encoding="utf-8") as f:
+        json.dump(dato, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, ruta)
+
+
+def orden_de_celdas(mx):
+    """Primero las celdas donde el panel ya vio segmentos; luego las demás de México."""
+    try:
+        r = requests.get(CELDAS_PANEL, timeout=60)
+        r.raise_for_status()
+        d = r.json()
+        if (d.get("cols"), d.get("filas"), d.get("celda")) != (COLS, FILAS, CELDA):
+            raise ValueError("la malla del panel ya no es la misma")
+        con = {int(k) for k, v in (d.get("celdas") or {}).items() if v and v[0]}
+    except Exception as e:  # sin esa lista se barre México tal cual, de sur a norte
+        log(f"No pude leer las celdas del panel ({e}); barrido parejo")
+        return list(mx)
+    primero = [i for i in mx if i in con]
+    resto = [i for i in mx if i not in con]
+    log(f"Celdas de México: {len(mx)}; con segmentos según el panel: {len(primero)}")
+    return primero + resto
+
+
+CAMPOS = ["id", "env", "lon", "lat", "rt", "m", "estado", "ciudad", "nombre", "ed", "ef", "lk", "visto"]
+
+
+def publicar(e, estados_mx):
+    """Arma datos/desconectados.json con todo lo encontrado hasta ahora."""
+    validos = estados_mx.nombres()
+    vistos = {}
+    for regs in e["hallazgos"].values():
+        for r in regs:
+            edo = ALIAS_ESTADOS.get((r.get("edo") or "").lower(), r.get("edo") or "")
+            if edo not in validos:
+                if edo or r.get("pais") not in (None, PAIS_MX):
+                    continue         # Waze dice que es de otro país (Guatemala, Belice, EUA)
+                # sin calle no hay estado de Waze: se saca del mapa de estados
+                edo = estados_mx.estado_de(r["lon"], r["lat"])
+                if not edo and r["env"] == "row":
+                    # el contorno de los estados es burdo en la costa: se prueba a un lado
+                    for dx, dy in ((0, .02), (0, -.02), (.02, 0), (-.02, 0)):
+                        edo = estados_mx.estado_de(r["lon"] + dx, r["lat"] + dy)
+                        if edo:
+                            break
+            if not edo:
+                continue             # del otro lado de la frontera o en el mar
+            clave = f'{r["env"]}{r["id"]}'
+            previo = vistos.get(clave)
+            if previo is None or r.get("visto", "") > previo[12]:
+                vistos[clave] = [r["id"], r["env"], r["lon"], r["lat"], r["rt"], r["m"], edo, r["ciu"],
+                                 r["nom"], r["ed"], r["ef"], r["lk"], r.get("visto", "")]
+    lista = sorted(vistos.values(), key=lambda x: (x[6], x[7], x[0]))
+    hechas = min(e["cursor"], len(e["orden"]))
+    os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
+    with open(SALIDA, "w", encoding="utf-8") as f:
+        json.dump({
+            "actualizado": ahora_iso(), "vuelta": e["vuelta"],
+            "celdas_total": len(e["orden"]), "celdas_hechas": hechas,
+            "vuelta_empezo": e.get("empezo", ""),
+            "tipos": {str(k): v for k, v in TIPOS.items()},
+            "campos": CAMPOS, "total": len(lista), "lista": lista,
+        }, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"Publicado: {len(lista)} segmentos desconectados; vuelta {e['vuelta']}, "
+        f"{hechas} de {len(e['orden'])} celdas")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--minutos", type=float, default=100)
+    ap.add_argument("--celdas", type=int, default=0, help="tope de celdas (para pruebas)")
+    args = ap.parse_args()
+    limite = time.time() + args.minutos * 60
+    estados_mx = EstadosMX(GEOJSON)
+
+    malla = [COLS, FILAS, CELDA]
+    o = leer_json(ORDEN, {})
+    if o.get("malla") != malla or not o.get("orden"):
+        log("Primera corrida: calculando qué celdas son de México…")
+        o = {"malla": malla, "orden": orden_de_celdas(celdas_de_mexico(estados_mx))}
+        escribir_json(ORDEN, o)
+    e = leer_json(AVANCE, {})
+    if e.get("malla") != malla:
+        e = {"malla": malla, "cursor": 0, "vuelta": 1, "hallazgos": {}, "empezo": ahora_iso()}
+    e["orden"] = o["orden"]
+    orden, hallazgos = e["orden"], e["hallazgos"]
+    # celda vacía -> en qué vuelta se vio vacía
+    vacias = leer_json(MEM_VACIAS, {}) if MEM_VACIAS else {}
+    if vacias.get("malla") != malla:
+        vacias = {"malla": malla, "celdas": {}}
+    log(f"Vuelta {e['vuelta']}, celda {e['cursor']} de {len(orden)}; "
+        f"celdas vacías recordadas: {len(vacias['celdas'])}")
+
+    sesiones = {}
+    cuenta = {"pet": 0}
+    hechas = fallos = 0
+    motivo = "se acabó el tiempo"
+    while time.time() < limite:
+        if args.celdas and hechas >= args.celdas:
+            motivo = "tope de celdas"
+            break
+        if e["cursor"] >= len(orden):
+            e["cursor"] = 0
+            e["vuelta"] += 1
+            e["empezo"] = ahora_iso()
+            log(f"Vuelta completa a México. Empieza la vuelta {e['vuelta']}")
+        idx = orden[e["cursor"]]
+        e["cursor"] += 1
+        vista_vacia = vacias["celdas"].get(str(idx))
+        # una celda que salió vacía no se vuelve a pedir en cada vuelta
+        if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
+            continue
+        bb = bbox_de(idx)
+        f, c = divmod(idx, COLS)
+        cx, cy = LON1 + (c + .5) * CELDA, LAT1 + (f + .5) * CELDA
+        envs = ["row", "usa"] if distancia_a_frontera(cx, cy) < FRANJA_GRADOS else ["row"]
+        try:
+            por_env = {}
+            for env in envs:
+                if env not in sesiones:
+                    sesiones[env] = nueva_sesion(env)
+                encontrados, n = {}, 0
+                for data in pedir_partiendo(sesiones[env], env, bb, cuenta):
+                    lista, n_segs = desconectados(data, env)
+                    n += n_segs
+                    for r in lista:
+                        encontrados[r["id"]] = r
+                por_env[env] = (n, list(encontrados.values()))
+            fallos = 0
+        except Bloqueo as ex:
+            log(f"Waze pidió parar ({ex}). Se guarda el avance y se termina.")
+            e["cursor"] -= 1
+            motivo = "bloqueo"
+            break
+        except Exception as ex:  # red, JSON roto…: la celda se queda para la siguiente vuelta
+            fallos += 1
+            log(f"Celda {idx} falló: {str(ex)[:120]}")
+            if fallos >= MAX_FALLOS_SEGUIDOS:
+                motivo = "demasiados fallos seguidos"
+                break
+            time.sleep(3)
+            continue
+        # en la franja manda el servidor que tenga más segmentos en esa celda
+        dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
+        n, lista = por_env[dueno]
+        sello = ahora_iso()
+        for r in lista:
+            r["visto"] = sello
+        if n == 0:
+            vacias["celdas"][str(idx)] = e["vuelta"]
+        else:
+            vacias["celdas"].pop(str(idx), None)
+        if lista:
+            hallazgos[str(idx)] = lista
+        else:
+            hallazgos.pop(str(idx), None)
+        hechas += 1
+        if hechas % 25 == 0:
+            log(f"{hechas} celdas en esta corrida ({cuenta['pet']} peticiones); "
+                f"cursor {e['cursor']} de {len(orden)}; sueltos en memoria: "
+                f"{sum(len(v) for v in hallazgos.values())}")
+    log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
+    publicar(e, estados_mx)
+    escribir_json(AVANCE, {k: v for k, v in e.items() if k != "orden"})
+    if MEM_VACIAS:
+        escribir_json(MEM_VACIAS, vacias)
+    if motivo == "bloqueo" and hechas == 0:
+        sys.exit(2)   # que la corrida salga en rojo: Waze no dejó leer nada
+
+
+if __name__ == "__main__":
+    main()
