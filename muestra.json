@@ -1,0 +1,20 @@
+{
+ "gdl_todos": {
+  "http": 403,
+  "bytes": 134,
+  "seg": 0.16,
+  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+ },
+ "gdl_pocos": {
+  "http": 403,
+  "bytes": 134,
+  "seg": 0.15,
+  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+ },
+ "celda_006": {
+  "http": 403,
+  "bytes": 134,
+  "seg": 0.16,
+  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+ }
+}
