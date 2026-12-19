@@ -1,0 +1,92 @@
+name: Escaneo de segmentos desconectados
+
+on:
+  schedule:
+    - cron: '41 */2 * * *'   # cada 2 horas, como respaldo: lo normal es que cada corrida lance la siguiente
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: 'Duración máxima en minutos'
+        default: '100'
+
+permissions:
+  contents: write   # para guardar lo encontrado
+  actions: write    # para lanzar la siguiente corrida
+
+concurrency:
+  group: escaneo
+  cancel-in-progress: false
+
+jobs:
+  escanear:
+    runs-on: ubuntu-24.04  # fijo en 24.04: con ubuntu-latest Waze responde 403 (igual que en el panel)
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Marca de inicio
+        run: echo "INICIO=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Recuperar la memoria de celdas vacías
+        # Vive en el caché de Actions y no en el repositorio, para no engordarlo.
+        # Si no hay o falla, el escáner vuelve a pedir esas celdas y ya.
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: /home/runner/desc-memoria
+          key: vacias-${{ github.run_id }}
+          restore-keys: |
+            vacias-
+
+      - name: Correr escáner
+        env:
+          MEMORIA_VACIAS: /home/runner/desc-memoria/vacias.json.gz
+          # freno para Waze: una petición cada 8 segundos como máximo, igual que el panel
+          SEG_ENTRE_PETICIONES: '8'
+        run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
+
+      - name: Guardar la memoria de celdas vacías
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/desc-memoria
+          key: vacias-${{ github.run_id }}
+
+      - name: Guardar lo encontrado
+        if: always()
+        run: |
+          git config user.name "escaner"
+          git config user.email "escaner@users.noreply.github.com"
+          mkdir -p datos estado
+          git add -A datos estado
+          if git diff --cached --quiet; then
+            echo "Nada nuevo que guardar."
+            exit 0
+          fi
+          git commit -m "Escaneo $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase
+          git push
+
+      - name: Lanzar la siguiente corrida
+        # Con el permiso propio del repositorio: no hace falta ningún token aparte.
+        # Si el escáner terminó en error (por ejemplo, Waze pidió parar) no se
+        # encadena: el horario de cada 2 horas lo vuelve a intentar.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DURACION=$(( $(date +%s) - ${INICIO:-0} ))
+          if [ "$DURACION" -lt 600 ]; then
+            echo "La corrida duró ${DURACION}s (menos de 10 min): no se encadena."
+            exit 0
+          fi
+          gh workflow run escaneo.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+            || echo "No se pudo encadenar; el horario de cada 2 horas queda de respaldo."
