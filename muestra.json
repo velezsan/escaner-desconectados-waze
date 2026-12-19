@@ -1,20 +1,586 @@
 {
  "gdl_todos": {
-  "http": 403,
-  "bytes": 134,
-  "seg": 0.16,
-  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+  "http": 200,
+  "bytes": 379955,
+  "seg": 0.74,
+  "claves": {
+   "users": 54,
+   "segments": 266,
+   "nodes": 182,
+   "connections": 294,
+   "streets": 36,
+   "cities": 3,
+   "states": 1,
+   "countries": 1,
+   "junctions": 1,
+   "bigJunctions": 1,
+   "permanentHazards": 66,
+   "userAreas": 0,
+   "restrictedEditingAreas": 0,
+   "signTypes": 69
+  },
+  "seg_ej": [
+   {
+    "id": 118329608,
+    "roadType": 7,
+    "routingRoadType": null,
+    "separator": false,
+    "lockRank": 4,
+    "createdBy": 10988746,
+    "createdOn": 1302626214119,
+    "updatedBy": 295246385,
+    "updatedOn": 1475245914907,
+    "fwdDirection": true,
+    "revDirection": false,
+    "fromNodeID": 206511595,
+    "toNodeID": 124199418,
+    "primaryStreetID": 20272611,
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -103.36806995991685,
+       20.666745862681253
+      ],
+      [
+       -103.36790034795,
+       20.666800338285988
+      ],
+      [
+       -103.36706882715,
+       20.666815974385
+      ]
+     ]
+    },
+    "fwdMaxSpeed": 50,
+    "revMaxSpeed": 50,
+    "streetIDs": [],
+    "junctionID": null,
+    "hasHNs": false,
+    "hasClosures": false,
+    "isPricedSegment": false,
+    "length": 105,
+    "fwdToll": false,
+    "revToll": false,
+    "restrictions": [],
+    "parkingRestrictions": [],
+    "permissions": -16385,
+    "crossroadID": null,
+    "fromCrossroads": [],
+    "toCrossroads": [],
+    "fromLanesInfo": null,
+    "toLanesInfo": null,
+    "pathIds": [],
+    "flags": 0,
+    "allowNoDirection": false,
+    "fwdTurnsLocked": true,
+    "revTurnsLocked": true,
+    "fwdFlags": 0,
+    "revFlags": 0,
+    "level": 0
+   }
+  ],
+  "nodo_ej": [
+   {
+    "id": 153729576,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.36278269314,
+      20.672129714139
+     ]
+    },
+    "permissions": -1,
+    "partial": true,
+    "rank": null,
+    "segIDs": [
+     145913746,
+     145913747,
+     145913748,
+     145913749
+    ]
+   },
+   {
+    "id": 259117175,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.3629852855681,
+      20.669601611462234
+     ]
+    },
+    "permissions": -1,
+    "rank": null,
+    "segIDs": [
+     320811428,
+     320811427,
+     320811432
+    ]
+   },
+   {
+    "id": 259117177,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.36301432934236,
+      20.669461612489318
+     ]
+    },
+    "permissions": -1,
+    "rank": null,
+    "segIDs": [
+     320811431,
+     320811433,
+     320811432
+    ]
+   }
+  ],
+  "tipos_vistos": [
+   1,
+   2,
+   4,
+   7,
+   10,
+   17,
+   20
+  ],
+  "nodos_de_segs": 182,
+  "nodos_faltantes": 0,
+  "nodos_con_un_seg_en_respuesta": 41,
+  "de_esos_segIDs_largo": {
+   "4": 24,
+   "3": 13,
+   "1": 1,
+   "2": 3
+  },
+  "connections_ej": {
+   "118322236f": {
+    "241549096f": true,
+    "118313649f": true
+   },
+   "118323075r": {
+    "118328816r": true,
+    "118319609r": true
+   }
+  },
+  "desconectados": [],
+  "n_desconectados": 0
  },
  "gdl_pocos": {
-  "http": 403,
-  "bytes": 134,
-  "seg": 0.15,
-  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+  "http": 200,
+  "bytes": 334198,
+  "seg": 0.81,
+  "claves": {
+   "users": 49,
+   "segments": 255,
+   "nodes": 178,
+   "connections": 3,
+   "streets": 35,
+   "cities": 3,
+   "states": 1,
+   "countries": 1,
+   "junctions": 1,
+   "bigJunctions": 1,
+   "permanentHazards": 66,
+   "userAreas": 0,
+   "restrictedEditingAreas": 0,
+   "signTypes": 69
+  },
+  "seg_ej": [
+   {
+    "id": 118329608,
+    "roadType": 7,
+    "routingRoadType": null,
+    "separator": false,
+    "lockRank": 4,
+    "createdBy": 10988746,
+    "createdOn": 1302626214119,
+    "updatedBy": 295246385,
+    "updatedOn": 1475245914907,
+    "fwdDirection": true,
+    "revDirection": false,
+    "fromNodeID": 206511595,
+    "toNodeID": 124199418,
+    "primaryStreetID": 20272611,
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -103.36806995991685,
+       20.666745862681253
+      ],
+      [
+       -103.36790034795,
+       20.666800338285988
+      ],
+      [
+       -103.36706882715,
+       20.666815974385
+      ]
+     ]
+    },
+    "fwdMaxSpeed": 50,
+    "revMaxSpeed": 50,
+    "streetIDs": [],
+    "junctionID": null,
+    "hasHNs": false,
+    "hasClosures": false,
+    "isPricedSegment": false,
+    "length": 105,
+    "fwdToll": false,
+    "revToll": false,
+    "restrictions": [],
+    "parkingRestrictions": [],
+    "permissions": -16385,
+    "crossroadID": null,
+    "fromCrossroads": [],
+    "toCrossroads": [],
+    "fromLanesInfo": null,
+    "toLanesInfo": null,
+    "pathIds": [],
+    "flags": 0,
+    "allowNoDirection": false,
+    "fwdTurnsLocked": true,
+    "revTurnsLocked": true,
+    "fwdFlags": 0,
+    "revFlags": 0,
+    "level": 0
+   }
+  ],
+  "nodo_ej": [
+   {
+    "id": 153729576,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.36278269314,
+      20.672129714139
+     ]
+    },
+    "permissions": -1,
+    "partial": true,
+    "rank": null,
+    "segIDs": [
+     145913746,
+     145913747,
+     145913748,
+     145913749
+    ]
+   },
+   {
+    "id": 259117175,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.3629852855681,
+      20.669601611462234
+     ]
+    },
+    "permissions": -1,
+    "partial": true,
+    "rank": null,
+    "segIDs": [
+     320811428,
+     320811427,
+     320811432
+    ]
+   },
+   {
+    "id": 178888097,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.36603501438,
+      20.669890879129
+     ]
+    },
+    "permissions": -1,
+    "partial": true,
+    "rank": null,
+    "segIDs": [
+     194787452,
+     194787453,
+     194787454,
+     194787451
+    ]
+   }
+  ],
+  "tipos_vistos": [
+   1,
+   2,
+   4,
+   7
+  ],
+  "nodos_de_segs": 178,
+  "nodos_faltantes": 0,
+  "nodos_con_un_seg_en_respuesta": 39,
+  "de_esos_segIDs_largo": {
+   "4": 24,
+   "3": 12,
+   "2": 3
+  },
+  "connections_ej": {
+   "145903694f": {
+    "411291698f": {
+     "navigable": true,
+     "restrictions": [],
+     "turnGuidance": null,
+     "instructionOpCode": null,
+     "mapEntityGuidance": [
+      {
+       "type": "TRAFFIC_LIGHT",
+       "id": 1593792,
+       "guidanceMode": "DEFAULT",
+       "guidanceInstruction": "DEFAULT"
+      }
+     ],
+     "junctionID": 113869,
+     "segmentPath": [
+      411291618
+     ]
+    },
+    "411291617r": {
+     "navigable": true,
+     "restrictions": [],
+     "turnGuidance": null,
+     "instructionOpCode": null,
+     "mapEntityGuidance": [
+      {
+       "type": "TRAFFIC_LIGHT",
+       "id": 1593792,
+       "guidanceMode": "DEFAULT",
+       "guidanceInstruction": "DEFAULT"
+      }
+     ],
+     "junctionID": 113869,
+     "segmentPath": [
+      411291618
+     ]
+    },
+    "145903626f": {
+     "navigable": true,
+     "restrictions": [],
+     "turnGuidance": null,
+     "instructionOpCode": null,
+     "mapEntityGuidance": [
+      {
+       "type": "TRAFFIC_LIGHT",
+       "id": 1593792,
+       "guidanceMode": "DEFAULT",
+       "guidanceInstruction": "DEFAULT"
+      }
+     ],
+     "junctionID": 113869,
+     "segmentPath": [
+      411291618
+     ]
+    }
+   },
+   "411291617f": {
+    "145904049f": {
+     "navigable": true,
+     "restrictions": [],
+     "turnGuidance": null,
+     "instructionOpCode": null,
+     "mapEntityGuidance": [
+      {
+       "type": "TRAFFIC_LIGHT",
+       "id": 1594198,
+       "guidanceMode": "DEFAULT",
+       "guidanceInstruction": "DEFAULT"
+      }
+     ],
+     "junctionID": 113869,
+     "segmentPath": [
+      411291618
+     ]
+    }
+   }
+  },
+  "desconectados": [],
+  "n_desconectados": 0
  },
  "celda_006": {
-  "http": 403,
-  "bytes": 134,
-  "seg": 0.16,
-  "texto": "<!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+  "http": 200,
+  "bytes": 13438782,
+  "seg": 3.72,
+  "claves": {
+   "users": 551,
+   "segments": 11403,
+   "nodes": 7319,
+   "connections": 13635,
+   "streets": 1300,
+   "cities": 4,
+   "states": 1,
+   "countries": 1,
+   "junctions": 34,
+   "bigJunctions": 12,
+   "permanentHazards": 1475,
+   "userAreas": 0,
+   "restrictedEditingAreas": 0,
+   "signTypes": 69
+  },
+  "seg_ej": [
+   {
+    "id": 118327055,
+    "roadType": 1,
+    "routingRoadType": null,
+    "separator": false,
+    "lockRank": 2,
+    "createdBy": 10972387,
+    "createdOn": 1302626188373,
+    "updatedBy": 3504947,
+    "updatedOn": 1480450345374,
+    "fwdDirection": true,
+    "revDirection": false,
+    "fromNodeID": 124190341,
+    "toNodeID": 124194027,
+    "primaryStreetID": 20320100,
+    "geometry": {
+     "type": "LineString",
+     "coordinates": [
+      [
+       -103.36684619827,
+       20.696310413271
+      ],
+      [
+       -103.36614350106,
+       20.696286914712
+      ]
+     ]
+    },
+    "fwdMaxSpeed": 40,
+    "revMaxSpeed": null,
+    "streetIDs": [],
+    "junctionID": null,
+    "hasHNs": false,
+    "hasClosures": false,
+    "isPricedSegment": false,
+    "length": 73,
+    "fwdToll": false,
+    "revToll": false,
+    "restrictions": [],
+    "parkingRestrictions": [],
+    "permissions": -16385,
+    "crossroadID": null,
+    "fromCrossroads": [],
+    "toCrossroads": [],
+    "fromLanesInfo": null,
+    "toLanesInfo": null,
+    "pathIds": [],
+    "flags": 0,
+    "allowNoDirection": false,
+    "fwdTurnsLocked": true,
+    "revTurnsLocked": true,
+    "fwdFlags": 0,
+    "revFlags": 0,
+    "level": 0
+   }
+  ],
+  "nodo_ej": [
+   {
+    "id": 124225382,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.40463843941,
+      20.671049869422
+     ]
+    },
+    "permissions": -1,
+    "rank": null,
+    "segIDs": [
+     118360846,
+     320691173,
+     184407947,
+     238033199
+    ]
+   },
+   {
+    "id": 210029701,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.3881960491,
+      20.669645162635
+     ]
+    },
+    "permissions": -1,
+    "rank": null,
+    "segIDs": [
+     260384116
+    ]
+   },
+   {
+    "id": 210029703,
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      -103.38782724536001,
+      20.66923359450799
+     ]
+    },
+    "permissions": -1,
+    "rank": null,
+    "segIDs": [
+     189739600
+    ]
+   }
+  ],
+  "tipos_vistos": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   10,
+   17,
+   18,
+   20
+  ],
+  "nodos_de_segs": 7319,
+  "nodos_faltantes": 0,
+  "nodos_con_un_seg_en_respuesta": 812,
+  "de_esos_segIDs_largo": {
+   "1": 529,
+   "3": 113,
+   "4": 108,
+   "2": 61,
+   "5": 1
+  },
+  "connections_ej": {
+   "118320515r": {
+    "118320721r": true
+   },
+   "118320512r": {
+    "118326770r": true,
+    "118319562r": true
+   }
+  },
+  "desconectados": [
+   118310718,
+   118326589,
+   118326404,
+   118309642,
+   274830519,
+   118325803,
+   461328754,
+   118311453,
+   363354300,
+   118327713,
+   118327714,
+   118310932,
+   118311096,
+   118316653,
+   298694118,
+   298693981,
+   298693882,
+   298693668,
+   118320427,
+   118304158
+  ],
+  "n_desconectados": 37
  }
 }
