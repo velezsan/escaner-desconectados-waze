@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   muestra:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # fijo: con ubuntu-latest Waze responde 403 (igual que en el panel)
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
