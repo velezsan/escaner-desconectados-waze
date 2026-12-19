@@ -55,6 +55,32 @@ for nombre, bbox, tipos in (("gdl_todos", "-103.370000,20.665000,-103.360000,20.
     desc = [x.get("id") for x in segs
             if all(len((por_id.get(x.get(k)) or {}).get("segIDs") or [0, 0]) == 1 for k in ("fromNodeID", "toNodeID"))]
     d["desconectados"] = desc[:20]; d["n_desconectados"] = len(desc)
+    seg_por = {x.get("id"): x for x in segs}
+    det = []
+    for sid in desc:
+        x = seg_por[sid]; na, nb = por_id.get(x.get("fromNodeID")) or {}, por_id.get(x.get("toNodeID")) or {}
+        c = (x.get("geometry") or {}).get("coordinates") or [[0, 0]]
+        det.append([sid, x.get("roadType"), x.get("length"), 1 if na.get("partial") else 0, 1 if nb.get("partial") else 0,
+                    x.get("fromNodeID") == x.get("toNodeID"), x.get("primaryStreetID") is None, x.get("lockRank"),
+                    round(c[0][0], 5), round(c[0][1], 5), (x.get("updatedOn") or x.get("createdOn") or 0) // 1000,
+                    x.get("fwdDirection"), x.get("revDirection"), x.get("junctionID")])
+    d["detalle"] = det
+    d["nodos_parciales"] = sum(1 for n in nodos if n.get("partial"))
+    d["parciales_con_1"] = sum(1 for n in nodos if n.get("partial") and len(n.get("segIDs") or []) == 1)
+    # ¿los nodos parciales traen segIDs que no vinieron en la respuesta?
+    d["parciales_con_seg_fuera"] = sum(1 for n in nodos if n.get("partial") and any(s not in seg_por for s in (n.get("segIDs") or [])))
+    d["no_parciales_con_seg_fuera"] = sum(1 for n in nodos if not n.get("partial") and any(s not in seg_por for s in (n.get("segIDs") or [])))
+    d["claves_nodo"] = sorted({k for n in nodos for k in n})
     out[nombre] = d
+for nombre, url in (("tijuana_row", "https://www.waze.com/row-Descartes/app/Features"), ("tijuana_usa", "https://www.waze.com/Descartes/app/Features")):
+    time.sleep(8)
+    try:
+        r = s.get(url, timeout=60, params={"bbox": "-117.060000,32.500000,-117.000000,32.560000", "language": "es", "v": "2",
+                                           "apiV2": "true", "roadTypes": TODOS, "zoomLevel": "17", "sandbox": "true"})
+        j = r.json() if r.status_code == 200 else {}
+        out[nombre] = {"http": r.status_code, "bytes": len(r.content), "segs": len((j.get("segments") or {}).get("objects", [])),
+                       "nodos": len((j.get("nodes") or {}).get("objects", []))}
+    except Exception as e:
+        out[nombre] = repr(e)[:200]
 json.dump(out, open("muestra.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps({k: {a: b for a, b in v.items() if a in ("http", "bytes", "seg", "claves", "n_desconectados")} if isinstance(v, dict) else v for k, v in out.items()}, ensure_ascii=False))
