@@ -1,7 +1,7 @@
 name: Muestra
 on:
   push:
-    paths: ['.github/workflows/muestra.yml']
+    paths: ['.github/workflows/muestra.yml', 'escaner/muestra.py']
   workflow_dispatch:
 permissions:
   contents: write
