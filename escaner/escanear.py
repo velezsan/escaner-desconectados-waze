@@ -39,6 +39,7 @@ AVANCE = os.path.join(BASE, "estado", "avance.json")      # por dónde va y lo q
 # para no engordarlo: si se pierde, solo se vuelven a pedir.
 MEM_VACIAS = os.environ.get("MEMORIA_VACIAS", "").strip()
 SALIDA = os.path.join(BASE, "datos", "desconectados.json")
+MAPA = os.path.join(BASE, "datos", "mapa.json")           # por dónde ha pasado el barrido y cuándo
 
 # La misma malla del panel: así una celda de aquí es la misma celda de allá.
 BBOX_MX = [-118.45, 14.5, -86.65, 32.75]
@@ -75,6 +76,7 @@ RITMO = float(os.environ.get("SEG_ENTRE_PETICIONES", "8") or 8)
 # La franja de la frontera norte vive en dos servidores; ahí se pregunta a los dos.
 FRANJA_GRADOS = 0.6
 PAIS_MX = 145            # el número de México en Waze
+MARCA_CADA_SEG = float(os.environ.get("MARCA_CADA_SEG", "300"))   # cada cuánto se apunta por dónde va
 VACIAS_CADA = 5          # una celda sin segmentos se vuelve a mirar cada tantas vueltas
 MAX_FALLOS_SEGUIDOS = 8
 
@@ -99,6 +101,28 @@ def log(msg):
 
 def ahora_iso():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+
+
+def minuto(iso=None):
+    """Minutos desde 1970 (UTC): de ahora, o de una fecha 'AAAA-MM-DDTHH:MM'."""
+    if iso:
+        try:
+            d = datetime.strptime(iso[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+            return int(d.timestamp() // 60)
+        except ValueError:
+            pass
+    return int(time.time() // 60)
+
+
+def marcar(e, cursor=None):
+    """Apunta 'a esta hora el barrido iba en tal celda'. Con esas marcas (y el orden de
+    las celdas, que no cambia) el panel pinta el mapa de hace cuánto se revisó cada zona."""
+    marcas = e.setdefault("marcas", [])
+    nueva = [e["vuelta"], e["cursor"] if cursor is None else cursor, minuto()]
+    if len(marcas) >= 2 and marcas[-1][:2] == nueva[:2] and marcas[-2][:2] == nueva[:2]:
+        marcas[-1] = nueva          # sin avance (p. ej. corridas bloqueadas): no se amontonan
+    else:
+        marcas.append(nueva)
 
 
 def distancia_a_frontera(lon, lat):
@@ -408,6 +432,12 @@ def publicar(e, estados_mx):
         }, f, ensure_ascii=False, separators=(",", ":"))
     log(f"Publicado: {len(lista)} segmentos desconectados; vuelta {e['vuelta']}, "
         f"{hechas} de {len(e['orden'])} celdas")
+    with open(MAPA, "w", encoding="utf-8") as f:
+        json.dump({
+            "actualizado": ahora_iso(), "bbox": BBOX_MX, "celda": CELDA, "cols": COLS, "filas": FILAS,
+            "vuelta": e["vuelta"], "cursor": hechas, "total": len(e["orden"]),
+            "marcas": e.get("marcas", []),
+        }, f, separators=(",", ":"))
 
 
 def main():
@@ -429,6 +459,10 @@ def main():
         e = {"malla": malla, "cursor": 0, "vuelta": 1, "hallazgos": {}, "empezo": ahora_iso()}
     e["orden"] = o["orden"]
     orden, hallazgos = e["orden"], e["hallazgos"]
+    if not any(m[0] == e["vuelta"] for m in e.setdefault("marcas", [])):
+        e["marcas"].append([e["vuelta"], 0, minuto(e.get("empezo"))])
+    marcar(e)
+    ultima_marca = time.time()
     # celda vacía -> en qué vuelta se vio vacía
     vacias = leer_json(MEM_VACIAS, {}) if MEM_VACIAS else {}
     if vacias.get("malla") != malla:
@@ -445,9 +479,14 @@ def main():
             motivo = "tope de celdas"
             break
         if e["cursor"] >= len(orden):
+            marcar(e, len(orden))
             e["cursor"] = 0
             e["vuelta"] += 1
             e["empezo"] = ahora_iso()
+            # para el mapa bastan la vuelta que va corriendo y la anterior
+            e["marcas"] = [m for m in e["marcas"] if m[0] >= e["vuelta"] - 1]
+            marcar(e)
+            ultima_marca = time.time()
             log(f"Vuelta completa a México. Empieza la vuelta {e['vuelta']}")
         idx = orden[e["cursor"]]
         e["cursor"] += 1
@@ -500,11 +539,15 @@ def main():
         else:
             hallazgos.pop(str(idx), None)
         hechas += 1
+        if time.time() - ultima_marca >= MARCA_CADA_SEG:
+            marcar(e)
+            ultima_marca = time.time()
         if hechas % 25 == 0:
             log(f"{hechas} celdas en esta corrida ({cuenta['pet']} peticiones); "
                 f"cursor {e['cursor']} de {len(orden)}; sueltos en memoria: "
                 f"{sum(len(v) for v in hallazgos.values())}")
     log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
+    marcar(e)
     publicar(e, estados_mx)
     escribir_json(AVANCE, {k: v for k, v in e.items() if k != "orden"})
     if MEM_VACIAS:
