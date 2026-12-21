@@ -21,6 +21,7 @@ import gzip
 import json
 import math
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -72,10 +73,18 @@ TIPOS = {
     7: "Carretera menor", 8: "Terracería", 15: "Ferry", 17: "Camino privado",
     20: "Camino de estacionamiento", 22: "Callejón",
 }
-# Se piden todos los tipos de vía aunque solo se revisen las manejables: Waze manda los
-# giros permitidos ("connections") únicamente cuando se le piden todos; con cualquier
-# lista más corta esa parte llega vacía (comprobado el 21-dic-2026).
-TIPOS_PEDIDOS = "1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22"
+# El barrido normal pide solo las vías manejables: el nodo dice con quién conecta aunque el
+# vecino sea de otro tipo y no venga en la respuesta, y eso basta para los desconectados.
+TIPOS_PEDIDOS = ",".join(str(t) for t in sorted(TIPOS))
+# Los giros permitidos ("connections") Waze los manda únicamente cuando se le piden TODOS
+# los tipos de vía; con cualquier lista más corta esa parte llega vacía. Pero esa lectura es
+# más pesada y Waze la raciona: el 21-dic-2026 aguantó unas 800 seguidas y después contestó
+# 429 ("demasiadas peticiones") durante horas, y con eso se detuvo también la búsqueda de
+# desconectados. Por eso los giros van aparte y a cuentagotas: al final de cada corrida,
+# terminado el barrido normal, se revisan unas pocas celdas con la lectura pesada. Si Waze
+# dice que no, se apunta y se deja para la siguiente corrida; el barrido normal no se entera.
+TIPOS_TODOS = "1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22"
+GIROS_POR_CORRIDA = int(os.environ.get("GIROS_POR_CORRIDA", "1") or 0)
 SIN_SALIDA, SIN_ENTRADA = 1, 2
 
 # Freno para Waze: segundos mínimos entre una petición y la siguiente.
@@ -234,14 +243,14 @@ def nueva_sesion(env):
     return s
 
 
-def pedir(sesion, env, bbox):
+def pedir(sesion, env, bbox, tipos=None):
     falta = RITMO - (time.time() - _ultima[0])
     if falta > 0:
         time.sleep(falta)
     _ultima[0] = time.time()
     r = sesion.get(ENDPOINTS[env], timeout=90, params={
         "bbox": ",".join(f"{v:.6f}" for v in bbox), "language": "es", "v": "2", "apiV2": "true",
-        "roadTypes": TIPOS_PEDIDOS, "zoomLevel": "17", "sandbox": "true"})
+        "roadTypes": tipos or TIPOS_PEDIDOS, "zoomLevel": "17", "sandbox": "true"})
     texto = r.text[:400]
     if r.status_code in (401, 403, 429):
         raise Bloqueo(f"HTTP {r.status_code}: {texto[:120]}")
@@ -258,10 +267,10 @@ def pedir(sesion, env, bbox):
     return data
 
 
-def pedir_partiendo(sesion, env, bbox, cuenta, prof=0):
+def pedir_partiendo(sesion, env, bbox, cuenta, prof=0, tipos=None):
     """Pide un bbox; si Waze dice que es muy grande, lo parte en cuatro. Devuelve respuestas."""
     try:
-        d = pedir(sesion, env, bbox)
+        d = pedir(sesion, env, bbox, tipos)
         cuenta["pet"] += 1
         return [d]
     except AreaGrande:
@@ -272,7 +281,7 @@ def pedir_partiendo(sesion, env, bbox, cuenta, prof=0):
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
         out = []
         for sub in ([x1, y1, mx, my], [mx, y1, x2, my], [x1, my, mx, y2], [mx, my, x2, y2]):
-            out.extend(pedir_partiendo(sesion, env, sub, cuenta, prof + 1))
+            out.extend(pedir_partiendo(sesion, env, sub, cuenta, prof + 1, tipos))
         return out
 
 
@@ -545,6 +554,8 @@ def publicar_giros(e, giros, malla):
         "celdas_total": len(e["orden"]),
         # celdas ya revisadas con la lógica de giros (empezó después que la de desconectados)
         "celdas_revisadas": min(e.get("giros_celdas", 0), len(e["orden"])),
+        # cómo le fue a la última lectura pesada: {"cuando", "http" (200 bien, 429 Waze dijo que no), "celdas"}
+        "sonda": e.get("giros_sonda"),
         "tipos": {str(k): v for k, v in TIPOS.items()},
         "campos": CAMPOS_GIROS, "que": {"1": "Sin salida", "2": "Sin entrada", "3": "Sin salida ni entrada"},
         "total": len({(r[1], r[0]) for r in lista}), "lista": "@@",
@@ -558,6 +569,72 @@ def publicar_giros(e, giros, malla):
     os.replace(tmp, GIROS)
     log(f"Publicado: {len(lista)} segmentos con giros en rojo; "
         f"{min(e.get('giros_celdas', 0), len(e['orden']))} celdas revisadas")
+
+
+def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
+    """Revisa unas pocas celdas con la lectura pesada (la que trae los giros).
+
+    Lleva su propio cursor sobre el mismo orden de celdas. Devuelve cómo le fue:
+    {"cuando", "http", "celdas"}; "http" es 200 si todo bien y el código de Waze si se negó.
+    """
+    orden = e["orden"]
+    g = e.get("g_cursor")
+    if not isinstance(g, int) or not 0 <= g < len(orden):
+        g = e["cursor"] % len(orden)       # sigue donde se quedó cuando iban juntos
+    resultado = {"cuando": ahora_iso(), "http": 200, "celdas": 0}
+    saltadas = 0
+    while resultado["celdas"] < tope and saltadas < len(orden):
+        idx = orden[g]
+        vista_vacia = vacias["celdas"].get(str(idx))
+        if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
+            g = (g + 1) % len(orden)        # sin segmentos no hay giros que mirar
+            saltadas += 1
+            e["giros_celdas"] = e.get("giros_celdas", 0) + 1
+            continue
+        bb = bbox_de(idx)
+        f, c = divmod(idx, COLS)
+        cx, cy = LON1 + (c + .5) * CELDA, LAT1 + (f + .5) * CELDA
+        envs = ["row", "usa"] if distancia_a_frontera(cx, cy) < FRANJA_GRADOS else ["row"]
+        try:
+            por_env = {}
+            for env in envs:
+                if env not in sesiones:
+                    sesiones[env] = nueva_sesion(env)
+                rojos, n = {}, 0
+                for data in pedir_partiendo(sesiones[env], env, bb, cuenta, tipos=TIPOS_TODOS):
+                    n += len(objetos(data, "segments"))
+                    for r in giros_en_rojo(data, env):
+                        if r["id"] in rojos:      # celda partida en cuatro: se juntan los extremos
+                            r["que"] |= rojos[r["id"]]["que"]
+                        rojos[r["id"]] = r
+                por_env[env] = (n, list(rojos.values()))
+        except Bloqueo as ex:
+            codigo = re.match(r"HTTP (\d+)", str(ex))
+            resultado["http"] = int(codigo.group(1)) if codigo else 429
+            log(f"Giros: Waze no dejó la lectura pesada ({str(ex)[:60]}). Se deja para la siguiente corrida.")
+            break
+        except Exception as ex:               # red, JSON roto…: se reintenta en la siguiente corrida
+            resultado["http"] = 0
+            log(f"Giros: la celda {idx} falló: {str(ex)[:120]}")
+            break
+        dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
+        sello = ahora_iso()
+        de_la_celda = []
+        for r in por_env[dueno][1]:
+            edo = estado_mexicano(r, estados_mx)
+            if edo:
+                de_la_celda.append([r["id"], r["env"], r["lon"], r["lat"], r["rt"], r["m"], edo, r["ciu"],
+                                    r["nom"], r["ed"], r["ef"], r["lk"], sello, r["que"], idx])
+        if de_la_celda:
+            giros[idx] = de_la_celda
+        else:
+            giros.pop(idx, None)
+        g = (g + 1) % len(orden)
+        e["giros_celdas"] = e.get("giros_celdas", 0) + 1
+        resultado["celdas"] += 1
+    e["g_cursor"] = g
+    log(f"Giros: {resultado['celdas']} celdas con la lectura pesada; va en la {g} de {len(orden)}")
+    return resultado
 
 
 def publicar(e, estados_mx):
@@ -648,7 +725,6 @@ def main():
         vista_vacia = vacias["celdas"].get(str(idx))
         # una celda que salió vacía no se vuelve a pedir en cada vuelta
         if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
-            e["giros_celdas"] = e.get("giros_celdas", 0) + 1
             continue
         bb = bbox_de(idx)
         f, c = divmod(idx, COLS)
@@ -659,17 +735,13 @@ def main():
             for env in envs:
                 if env not in sesiones:
                     sesiones[env] = nueva_sesion(env)
-                encontrados, rojos, n = {}, {}, 0
+                encontrados, n = {}, 0
                 for data in pedir_partiendo(sesiones[env], env, bb, cuenta):
                     lista, n_segs = desconectados(data, env)
                     n += n_segs
                     for r in lista:
                         encontrados[r["id"]] = r
-                    for r in giros_en_rojo(data, env):
-                        if r["id"] in rojos:      # celda partida en cuatro: se juntan los extremos
-                            r["que"] |= rojos[r["id"]]["que"]
-                        rojos[r["id"]] = r
-                por_env[env] = (n, list(encontrados.values()), list(rojos.values()))
+                por_env[env] = (n, list(encontrados.values()))
             fallos = 0
         except Bloqueo as ex:
             log(f"Waze pidió parar ({ex}). Se guarda el avance y se termina.")
@@ -686,21 +758,10 @@ def main():
             continue
         # en la franja manda el servidor que tenga más segmentos en esa celda
         dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
-        n, lista, rojos = por_env[dueno]
+        n, lista = por_env[dueno]
         sello = ahora_iso()
         for r in lista:
             r["visto"] = sello
-        de_la_celda = []
-        for r in rojos:
-            edo = estado_mexicano(r, estados_mx)
-            if edo:
-                de_la_celda.append([r["id"], r["env"], r["lon"], r["lat"], r["rt"], r["m"], edo, r["ciu"],
-                                    r["nom"], r["ed"], r["ef"], r["lk"], sello, r["que"], idx])
-        if de_la_celda:
-            giros[idx] = de_la_celda
-        else:
-            giros.pop(idx, None)
-        e["giros_celdas"] = e.get("giros_celdas", 0) + 1
         if n == 0:
             vacias["celdas"][str(idx)] = e["vuelta"]
         else:
@@ -720,6 +781,9 @@ def main():
                 f"{sum(len(v) for v in giros.values())}")
     log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
     marcar(e)
+    # los giros, al final y aparte: si el barrido normal ya venía frenado, ni se intenta
+    if GIROS_POR_CORRIDA > 0 and motivo != "bloqueo":
+        e["giros_sonda"] = revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, GIROS_POR_CORRIDA)
     publicar(e, estados_mx)
     publicar_giros(e, giros, malla)
     escribir_json(AVANCE, {k: v for k, v in e.items() if k != "orden"})
