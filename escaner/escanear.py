@@ -406,12 +406,15 @@ def giros_en_rojo(data, env):
         return s is None or s.get("roadType") in TIPOS    # si no vino, no se le niega
 
     sale, entra = {}, {}          # "123f" -> a cuáles puede girar / desde cuáles le llegan
+    de_paso = set()               # segmentos por los que pasa un giro largo (cajas de cruce, rutas)
     for origen, destinos in con.items():
         if not isinstance(destinos, dict):
             continue
         for destino, v in destinos.items():
             if not _permitido(v):
                 continue
+            if isinstance(v, dict) and isinstance(v.get("segmentPath"), list):
+                de_paso.update(v["segmentPath"])
             try:
                 id_o, id_d = int(origen[:-1]), int(destino[:-1])
             except (TypeError, ValueError):
@@ -432,8 +435,8 @@ def giros_en_rojo(data, env):
     cat = None
     out = []
     for sid, seg in segs.items():
-        if seg.get("roadType") not in TIPOS:
-            continue
+        if seg.get("roadType") not in TIPOS or sid in de_paso:
+            continue              # por los de paso sí se circula, aunque sus giros sueltos estén en rojo
         que = 0
         for d, activo in (("f", seg.get("fwdDirection")), ("r", seg.get("revDirection"))):
             if not activo:
