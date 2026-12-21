@@ -40,6 +40,10 @@ AVANCE = os.path.join(BASE, "estado", "avance.json")      # por dónde va y lo q
 MEM_VACIAS = os.environ.get("MEMORIA_VACIAS", "").strip()
 SALIDA = os.path.join(BASE, "datos", "desconectados.json")
 MAPA = os.path.join(BASE, "datos", "mapa.json")           # por dónde ha pasado el barrido y cuándo
+# Segmentos conectados pero con todos los giros en rojo (sin salida o sin entrada). Este
+# archivo es a la vez lo que lee el panel y la memoria del escáner: cada renglón dice de
+# qué celda salió, y al volver a pasar por esa celda sus renglones se cambian por los nuevos.
+GIROS = os.path.join(BASE, "datos", "giros.json")
 
 # La misma malla del panel: así una celda de aquí es la misma celda de allá.
 BBOX_MX = [-118.45, 14.5, -86.65, 32.75]
@@ -62,14 +66,17 @@ HEADERS = {
     "Referer": "https://www.waze.com/editor",
     "X-Requested-With": "XMLHttpRequest",
 }
-# Las vías por las que se maneja. Solo se piden esas: el nodo dice con quién conecta
-# aunque el vecino sea de otro tipo y no venga en la respuesta.
+# Las vías por las que se maneja: solo esas se revisan.
 TIPOS = {
     1: "Calle", 2: "Avenida principal", 3: "Autopista", 4: "Rampa", 6: "Carretera mayor",
     7: "Carretera menor", 8: "Terracería", 15: "Ferry", 17: "Camino privado",
     20: "Camino de estacionamiento", 22: "Callejón",
 }
-TIPOS_PEDIDOS = ",".join(str(t) for t in sorted(TIPOS))
+# Se piden todos los tipos de vía aunque solo se revisen las manejables: Waze manda los
+# giros permitidos ("connections") únicamente cuando se le piden todos; con cualquier
+# lista más corta esa parte llega vacía (comprobado el 21-dic-2026).
+TIPOS_PEDIDOS = "1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22"
+SIN_SALIDA, SIN_ENTRADA = 1, 2
 
 # Freno para Waze: segundos mínimos entre una petición y la siguiente.
 RITMO = float(os.environ.get("SEG_ENTRE_PETICIONES", "8") or 8)
@@ -304,14 +311,47 @@ def fecha_corta(ms):
     return ms[:10] if isinstance(ms, str) and len(ms) >= 10 else ""
 
 
+class Catalogos:
+    """Calles, ciudades, estados y usuarios de una respuesta, para describir un segmento."""
+    def __init__(self, data):
+        self.calles = {s.get("id"): s for s in objetos(data, "streets")}
+        self.ciudades = {c.get("id"): c for c in objetos(data, "cities")}
+        self.estados = {e.get("id"): e for e in objetos(data, "states")}
+        self.usuarios = {u.get("id"): (u.get("userName") or "") for u in objetos(data, "users")}
+
+    def registro(self, seg, env):
+        """Lo que se guarda de un segmento, o None si no trae geometría."""
+        coords = (seg.get("geometry") or {}).get("coordinates") or []
+        if not coords:
+            return None
+        try:
+            lon, lat = punto_medio(coords)
+        except (TypeError, ValueError, IndexError):
+            return None
+        calle = self.calles.get(seg.get("primaryStreetID")) or {}
+        ciudad = self.ciudades.get(calle.get("cityID")) or {}
+        est = self.estados.get(ciudad.get("stateID")) or {}
+        if seg.get("updatedOn"):
+            quien, cuando = seg.get("updatedBy"), seg.get("updatedOn")
+        else:
+            quien, cuando = seg.get("createdBy"), seg.get("createdOn")
+        lr = seg.get("lockRank")
+        return {
+            "id": seg.get("id"), "env": env, "lon": round(lon, 6), "lat": round(lat, 6),
+            "rt": seg.get("roadType"), "m": int(seg.get("length") or 0),
+            "nom": "" if calle.get("isEmpty") else (calle.get("name") or "").strip()[:80],
+            "ciu": "" if ciudad.get("isEmpty") else (ciudad.get("name") or "").strip()[:60],
+            "edo": (est.get("name") or "").strip(), "pais": est.get("countryID"),
+            "ed": (self.usuarios.get(quien) or "")[:40], "ef": fecha_corta(cuando),
+            "lk": (lr + 1) if isinstance(lr, int) else 1,
+        }
+
+
 def desconectados(data, env):
     """Los segmentos de una respuesta que no tocan a ningún otro. Devuelve (lista, cuántos segmentos había)."""
     segs = objetos(data, "segments")
     nodos = {n.get("id"): n for n in objetos(data, "nodes")}
-    calles = {s.get("id"): s for s in objetos(data, "streets")}
-    ciudades = {c.get("id"): c for c in objetos(data, "cities")}
-    estados = {e.get("id"): e for e in objetos(data, "states")}
-    usuarios = {u.get("id"): (u.get("userName") or "") for u in objetos(data, "users")}
+    cat = Catalogos(data)
     out = []
     for seg in segs:
         sid = seg.get("id")
@@ -326,32 +366,100 @@ def desconectados(data, env):
                 break
         if not suelto:
             continue
-        coords = (seg.get("geometry") or {}).get("coordinates") or []
-        if not coords:
-            continue
-        try:
-            lon, lat = punto_medio(coords)
-        except (TypeError, ValueError, IndexError):
-            continue
-        calle = calles.get(seg.get("primaryStreetID")) or {}
-        ciudad = ciudades.get(calle.get("cityID")) or {}
-        est = estados.get(ciudad.get("stateID")) or {}
-        edo = est.get("name") or ""
-        if seg.get("updatedOn"):
-            quien, cuando = seg.get("updatedBy"), seg.get("updatedOn")
-        else:
-            quien, cuando = seg.get("createdBy"), seg.get("createdOn")
-        lr = seg.get("lockRank")
-        out.append({
-            "id": sid, "env": env, "lon": round(lon, 6), "lat": round(lat, 6),
-            "rt": seg.get("roadType"), "m": int(seg.get("length") or 0),
-            "nom": "" if calle.get("isEmpty") else (calle.get("name") or "").strip()[:80],
-            "ciu": "" if ciudad.get("isEmpty") else (ciudad.get("name") or "").strip()[:60],
-            "edo": edo.strip(), "pais": est.get("countryID"),
-            "ed": (usuarios.get(quien) or "")[:40], "ef": fecha_corta(cuando),
-            "lk": (lr + 1) if isinstance(lr, int) else 1,
-        })
+        r = cat.registro(seg, env)
+        if r:
+            out.append(r)
     return out, len(segs)
+
+
+def _permitido(v):
+    """Un giro de "connections": true = permitido; un objeto = permitido con condiciones."""
+    if isinstance(v, dict):
+        return v.get("navigable", True) is not False
+    return v is True
+
+
+def giros_en_rojo(data, env):
+    """Segmentos conectados a otros pero con todos los giros en rojo en algún extremo.
+
+    Waze manda en "connections" los giros permitidos: {"<segmento><f|r>": {"<segmento><f|r>": true}}.
+    "f" es recorrer el segmento de su nodo A a su nodo B, y "r" al revés. Un giro que no viene
+    (o viene en false) es una flecha roja. Para cada sentido en que se puede manejar el segmento:
+
+      · sin salida: en el nodo donde termina hay otra vía por la que se podría seguir, pero
+        ningún giro permitido hacia ninguna;
+      · sin entrada: en el nodo donde empieza hay otra vía desde la que se podría llegar, pero
+        ningún giro permitido desde ninguna.
+
+    Una calle cerrada (nodo sin más vías) no cuenta: ahí no hay giro que falte. Solo se juzga un
+    extremo cuando su nodo viene completo en la respuesta; si no, lo decide la celda vecina.
+    Devuelve registros como los de desconectados(), con "que" = SIN_SALIDA | SIN_ENTRADA.
+    """
+    con = data.get("connections")
+    if not isinstance(con, dict) or not con:
+        return []
+    segs = {s.get("id"): s for s in objetos(data, "segments") if s.get("id") is not None}
+    nodos = {n.get("id"): n for n in objetos(data, "nodes")}
+
+    def manejable(sid):
+        s = segs.get(sid)
+        return s is None or s.get("roadType") in TIPOS    # si no vino, no se le niega
+
+    sale, entra = {}, {}          # "123f" -> a cuáles puede girar / desde cuáles le llegan
+    for origen, destinos in con.items():
+        if not isinstance(destinos, dict):
+            continue
+        for destino, v in destinos.items():
+            if not _permitido(v):
+                continue
+            try:
+                id_o, id_d = int(origen[:-1]), int(destino[:-1])
+            except (TypeError, ValueError):
+                continue
+            if id_o == id_d or not manejable(id_o) or not manejable(id_d):
+                continue          # la vuelta en U sobre sí mismo no es salida ni entrada
+            sale.setdefault(origen, set()).add(destino)
+            entra.setdefault(destino, set()).add(origen)
+
+    def se_aleja(t, nodo):        # ¿se puede manejar por t alejándose de ese nodo?
+        return bool((t.get("fromNodeID") == nodo and t.get("fwdDirection"))
+                    or (t.get("toNodeID") == nodo and t.get("revDirection")))
+
+    def se_acerca(t, nodo):
+        return bool((t.get("toNodeID") == nodo and t.get("fwdDirection"))
+                    or (t.get("fromNodeID") == nodo and t.get("revDirection")))
+
+    cat = None
+    out = []
+    for sid, seg in segs.items():
+        if seg.get("roadType") not in TIPOS:
+            continue
+        que = 0
+        for d, activo in (("f", seg.get("fwdDirection")), ("r", seg.get("revDirection"))):
+            if not activo:
+                continue
+            n_fin = seg.get("toNodeID") if d == "f" else seg.get("fromNodeID")
+            n_ini = seg.get("fromNodeID") if d == "f" else seg.get("toNodeID")
+            for bit, nid in ((SIN_SALIDA, n_fin), (SIN_ENTRADA, n_ini)):
+                nodo = nodos.get(nid)
+                if not nodo or nodo.get("partial") or not isinstance(nodo.get("segIDs"), list):
+                    continue
+                if any(o not in segs for o in nodo["segIDs"]):
+                    continue      # falta algún vecino en la respuesta: no se juzga a medias
+                otros = [segs[o] for o in nodo["segIDs"] if o != sid and segs[o].get("roadType") in TIPOS]
+                if bit == SIN_SALIDA:
+                    if any(se_aleja(o, nid) for o in otros) and not sale.get(f"{sid}{d}"):
+                        que |= bit
+                elif any(se_acerca(o, nid) for o in otros) and not entra.get(f"{sid}{d}"):
+                    que |= bit
+        if not que:
+            continue
+        cat = cat or Catalogos(data)
+        r = cat.registro(seg, env)
+        if r:
+            r["que"] = que
+            out.append(r)
+    return out
 
 
 # ------------------------------------------------------------------ memoria
@@ -394,24 +502,67 @@ def orden_de_celdas(mx):
 CAMPOS = ["id", "env", "lon", "lat", "rt", "m", "estado", "ciudad", "nombre", "ed", "ef", "lk", "visto"]
 
 
+def estado_mexicano(r, estados_mx):
+    """El estado de México de un registro, o "" si el segmento no es de México."""
+    edo = ALIAS_ESTADOS.get((r.get("edo") or "").lower(), r.get("edo") or "")
+    if edo in estados_mx.nombres():
+        return edo
+    if edo or r.get("pais") not in (None, PAIS_MX):
+        return ""                # Waze dice que es de otro país (Guatemala, Belice, EUA)
+    # sin calle no hay estado de Waze: se saca del mapa de estados
+    edo = estados_mx.estado_de(r["lon"], r["lat"])
+    if not edo and r["env"] == "row":
+        # el contorno de los estados es burdo en la costa: se prueba a un lado
+        for dx, dy in ((0, .02), (0, -.02), (.02, 0), (-.02, 0)):
+            edo = estados_mx.estado_de(r["lon"] + dx, r["lat"] + dy)
+            if edo:
+                break
+    return edo or ""             # "" = del otro lado de la frontera o en el mar
+
+
+CAMPOS_GIROS = CAMPOS + ["que", "celda"]
+
+
+def leer_giros(malla):
+    """Lo ya encontrado de giros en rojo, agrupado por celda: {celda: [renglones]}."""
+    d = leer_json(GIROS, {})
+    por_celda = {}
+    if d.get("malla") == malla and d.get("campos") == CAMPOS_GIROS:
+        for r in d.get("lista") or []:
+            if isinstance(r, list) and len(r) == len(CAMPOS_GIROS):
+                por_celda.setdefault(r[-1], []).append(r)
+    return por_celda
+
+
+def publicar_giros(e, giros, malla):
+    """Escribe datos/giros.json, un renglón por línea para que cada versión pese poco."""
+    lista = sorted((r for regs in giros.values() for r in regs), key=lambda r: (r[-1], r[0]))
+    cab = json.dumps({
+        "actualizado": ahora_iso(), "malla": malla, "vuelta": e["vuelta"],
+        "celdas_total": len(e["orden"]),
+        # celdas ya revisadas con la lógica de giros (empezó después que la de desconectados)
+        "celdas_revisadas": min(e.get("giros_celdas", 0), len(e["orden"])),
+        "tipos": {str(k): v for k, v in TIPOS.items()},
+        "campos": CAMPOS_GIROS, "que": {"1": "Sin salida", "2": "Sin entrada", "3": "Sin salida ni entrada"},
+        "total": len({(r[1], r[0]) for r in lista}), "lista": "@@",
+    }, ensure_ascii=False, separators=(",", ":"))
+    antes, despues = cab.split('"@@"')
+    os.makedirs(os.path.dirname(GIROS), exist_ok=True)
+    tmp = GIROS + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(antes + "[\n" + ",\n".join(
+            json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in lista) + "\n]" + despues)
+    os.replace(tmp, GIROS)
+    log(f"Publicado: {len(lista)} segmentos con giros en rojo; "
+        f"{min(e.get('giros_celdas', 0), len(e['orden']))} celdas revisadas")
+
+
 def publicar(e, estados_mx):
     """Arma datos/desconectados.json con todo lo encontrado hasta ahora."""
-    validos = estados_mx.nombres()
     vistos = {}
     for regs in e["hallazgos"].values():
         for r in regs:
-            edo = ALIAS_ESTADOS.get((r.get("edo") or "").lower(), r.get("edo") or "")
-            if edo not in validos:
-                if edo or r.get("pais") not in (None, PAIS_MX):
-                    continue         # Waze dice que es de otro país (Guatemala, Belice, EUA)
-                # sin calle no hay estado de Waze: se saca del mapa de estados
-                edo = estados_mx.estado_de(r["lon"], r["lat"])
-                if not edo and r["env"] == "row":
-                    # el contorno de los estados es burdo en la costa: se prueba a un lado
-                    for dx, dy in ((0, .02), (0, -.02), (.02, 0), (-.02, 0)):
-                        edo = estados_mx.estado_de(r["lon"] + dx, r["lat"] + dy)
-                        if edo:
-                            break
+            edo = estado_mexicano(r, estados_mx)
             if not edo:
                 continue             # del otro lado de la frontera o en el mar
             clave = f'{r["env"]}{r["id"]}'
@@ -459,6 +610,7 @@ def main():
         e = {"malla": malla, "cursor": 0, "vuelta": 1, "hallazgos": {}, "empezo": ahora_iso()}
     e["orden"] = o["orden"]
     orden, hallazgos = e["orden"], e["hallazgos"]
+    giros = leer_giros(malla)
     if not any(m[0] == e["vuelta"] for m in e.setdefault("marcas", [])):
         e["marcas"].append([e["vuelta"], 0, minuto(e.get("empezo"))])
     marcar(e)
@@ -493,6 +645,7 @@ def main():
         vista_vacia = vacias["celdas"].get(str(idx))
         # una celda que salió vacía no se vuelve a pedir en cada vuelta
         if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
+            e["giros_celdas"] = e.get("giros_celdas", 0) + 1
             continue
         bb = bbox_de(idx)
         f, c = divmod(idx, COLS)
@@ -503,13 +656,17 @@ def main():
             for env in envs:
                 if env not in sesiones:
                     sesiones[env] = nueva_sesion(env)
-                encontrados, n = {}, 0
+                encontrados, rojos, n = {}, {}, 0
                 for data in pedir_partiendo(sesiones[env], env, bb, cuenta):
                     lista, n_segs = desconectados(data, env)
                     n += n_segs
                     for r in lista:
                         encontrados[r["id"]] = r
-                por_env[env] = (n, list(encontrados.values()))
+                    for r in giros_en_rojo(data, env):
+                        if r["id"] in rojos:      # celda partida en cuatro: se juntan los extremos
+                            r["que"] |= rojos[r["id"]]["que"]
+                        rojos[r["id"]] = r
+                por_env[env] = (n, list(encontrados.values()), list(rojos.values()))
             fallos = 0
         except Bloqueo as ex:
             log(f"Waze pidió parar ({ex}). Se guarda el avance y se termina.")
@@ -526,10 +683,21 @@ def main():
             continue
         # en la franja manda el servidor que tenga más segmentos en esa celda
         dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
-        n, lista = por_env[dueno]
+        n, lista, rojos = por_env[dueno]
         sello = ahora_iso()
         for r in lista:
             r["visto"] = sello
+        de_la_celda = []
+        for r in rojos:
+            edo = estado_mexicano(r, estados_mx)
+            if edo:
+                de_la_celda.append([r["id"], r["env"], r["lon"], r["lat"], r["rt"], r["m"], edo, r["ciu"],
+                                    r["nom"], r["ed"], r["ef"], r["lk"], sello, r["que"], idx])
+        if de_la_celda:
+            giros[idx] = de_la_celda
+        else:
+            giros.pop(idx, None)
+        e["giros_celdas"] = e.get("giros_celdas", 0) + 1
         if n == 0:
             vacias["celdas"][str(idx)] = e["vuelta"]
         else:
@@ -545,10 +713,12 @@ def main():
         if hechas % 25 == 0:
             log(f"{hechas} celdas en esta corrida ({cuenta['pet']} peticiones); "
                 f"cursor {e['cursor']} de {len(orden)}; sueltos en memoria: "
-                f"{sum(len(v) for v in hallazgos.values())}")
+                f"{sum(len(v) for v in hallazgos.values())}; con giros en rojo: "
+                f"{sum(len(v) for v in giros.values())}")
     log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
     marcar(e)
     publicar(e, estados_mx)
+    publicar_giros(e, giros, malla)
     escribir_json(AVANCE, {k: v for k, v in e.items() if k != "orden"})
     if MEM_VACIAS:
         escribir_json(MEM_VACIAS, vacias)
