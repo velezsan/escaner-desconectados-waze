@@ -1,4 +1,4 @@
-name: Muestra de giros
+name: Muestra de giros (2)
 on:
   push:
     paths: ['.github/workflows/muestra2.yml']
