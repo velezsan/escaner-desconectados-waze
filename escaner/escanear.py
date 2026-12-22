@@ -80,11 +80,16 @@ TIPOS_PEDIDOS = ",".join(str(t) for t in sorted(TIPOS))
 # los tipos de vía; con cualquier lista más corta esa parte llega vacía. Pero esa lectura es
 # más pesada y Waze la raciona: el 21-dic-2026 aguantó unas 800 seguidas y después contestó
 # 429 ("demasiadas peticiones") durante horas, y con eso se detuvo también la búsqueda de
-# desconectados. Por eso los giros van aparte y a cuentagotas: al final de cada corrida,
-# terminado el barrido normal, se revisan unas pocas celdas con la lectura pesada. Si Waze
-# dice que no, se apunta y se deja para la siguiente corrida; el barrido normal no se entera.
+# desconectados. Por eso los giros van aparte y a cuentagotas: unas pocas celdas por corrida
+# con la lectura pesada, repartidas a lo largo de la corrida (nunca seguidas). Si Waze dice
+# que no a una sola, los giros se detienen y descansan GIROS_ENFRIAMIENTO_H horas; el
+# barrido normal sigue por su cuenta.
 TIPOS_TODOS = "1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22"
 GIROS_POR_CORRIDA = int(os.environ.get("GIROS_POR_CORRIDA", "1") or 0)
+# Cada cuántos segundos va una lectura pesada; vacío = se reparten parejo en la corrida.
+_cada = os.environ.get("GIROS_CADA_SEG", "").strip()
+GIROS_CADA_SEG = float(_cada) if _cada else None
+GIROS_ENFRIAMIENTO_H = float(os.environ.get("GIROS_ENFRIAMIENTO_H", "24") or 24)
 SIN_SALIDA, SIN_ENTRADA = 1, 2
 
 # Freno para Waze: segundos mínimos entre una petición y la siguiente.
@@ -633,7 +638,6 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
         e["giros_celdas"] = e.get("giros_celdas", 0) + 1
         resultado["celdas"] += 1
     e["g_cursor"] = g
-    log(f"Giros: {resultado['celdas']} celdas con la lectura pesada; va en la {g} de {len(orden)}")
     return resultado
 
 
@@ -706,10 +710,30 @@ def main():
     cuenta = {"pet": 0}
     hechas = fallos = 0
     motivo = "se acabó el tiempo"
+    # Los giros (lectura pesada): pocos por corrida y repartidos, uno cada tantos minutos.
+    giros_tope = GIROS_POR_CORRIDA
+    pausa = e.get("giros_pausa_hasta") or 0
+    if giros_tope > 0 and time.time() < pausa:
+        log(f"Giros: en descanso {round((pausa - time.time()) / 3600, 1)} h más; Waze se negó la última vez.")
+        giros_tope = 0
+    giros_cada = GIROS_CADA_SEG if GIROS_CADA_SEG is not None else args.minutos * 60 / (giros_tope + 1)
+    siguiente_giro = time.time() + giros_cada
+    giros_hechos = 0
+    sonda = None
     while time.time() < limite:
         if args.celdas and hechas >= args.celdas:
             motivo = "tope de celdas"
             break
+        if giros_hechos < giros_tope and time.time() >= siguiente_giro:
+            r = revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, 1)
+            siguiente_giro = time.time() + giros_cada
+            giros_hechos += r["celdas"]
+            sonda = {"cuando": r["cuando"], "http": r["http"], "celdas": giros_hechos}
+            if r["http"] != 200 or r["celdas"] == 0:
+                giros_tope = 0          # en esta corrida ya no se intenta otra
+                if r["http"] in (401, 403, 429):
+                    e["giros_pausa_hasta"] = int(time.time() + GIROS_ENFRIAMIENTO_H * 3600)
+                    log(f"Giros: descansan {GIROS_ENFRIAMIENTO_H:g} h. El barrido normal sigue.")
         if e["cursor"] >= len(orden):
             marcar(e, len(orden))
             e["cursor"] = 0
@@ -778,12 +802,15 @@ def main():
             log(f"{hechas} celdas en esta corrida ({cuenta['pet']} peticiones); "
                 f"cursor {e['cursor']} de {len(orden)}; sueltos en memoria: "
                 f"{sum(len(v) for v in hallazgos.values())}; con giros en rojo: "
-                f"{sum(len(v) for v in giros.values())}")
+                f"{sum(len(v) for v in giros.values())}; lecturas pesadas: {giros_hechos}")
     log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
     marcar(e)
-    # los giros, al final y aparte: si el barrido normal ya venía frenado, ni se intenta
-    if GIROS_POR_CORRIDA > 0 and motivo != "bloqueo":
-        e["giros_sonda"] = revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, GIROS_POR_CORRIDA)
+    if sonda:
+        e["giros_sonda"] = sonda
+        if sonda["http"] == 200:
+            e.pop("giros_pausa_hasta", None)
+        log(f"Giros: {giros_hechos} celdas con la lectura pesada en esta corrida; "
+            f"va en la {e.get('g_cursor')} de {len(orden)}")
     publicar(e, estados_mx)
     publicar_giros(e, giros, malla)
     escribir_json(AVANCE, {k: v for k, v in e.items() if k != "orden"})
