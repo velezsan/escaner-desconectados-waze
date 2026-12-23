@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-22T23:55","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":825,"sonda":{"cuando":"2026-12-22T23:53","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":135,"lista":[
+{"actualizado":"2026-12-23T01:36","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":871,"sonda":{"cuando":"2026-12-23T01:34","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":138,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -151,5 +151,8 @@
 [467108468,"row",-100.577906,24.529174,1,632,"Nuevo León","","","arielorellana","2025-10-29",1,"2026-12-22T22:39",3,88807],
 [344684840,"row",-100.243254,24.571908,1,80,"Nuevo León","San José de Raíces","","arielorellana","2023-08-10",1,"2026-12-22T22:52",3,88813],
 [459664206,"row",-99.789696,24.572099,1,102,"Nuevo León","","","arielorellana","2025-05-30",1,"2026-12-22T23:04",3,88820],
-[459664206,"row",-99.789696,24.572099,1,102,"Nuevo León","","","arielorellana","2025-05-30",1,"2026-12-22T23:06",3,88821]
+[459664206,"row",-99.789696,24.572099,1,102,"Nuevo León","","","arielorellana","2025-05-30",1,"2026-12-22T23:06",3,88821],
+[211131935,"row",-107.925705,24.633424,1,128,"Sinaloa","Altata","Francisco Montes de Oca","Contrerasf5","2016-06-05",1,"2026-12-23T00:32",3,89215],
+[211210857,"row",-107.897785,24.61609,1,62,"Sinaloa","El Tetuán Viejo","","carloslaso","2021-04-18",1,"2026-12-23T00:32",3,89215],
+[344358816,"row",-107.394645,24.588991,1,81,"Sinaloa","Costa Rica","Calle 17","jisaacgmx","2017-11-09",1,"2026-12-23T00:47",2,89224]
 ]}
