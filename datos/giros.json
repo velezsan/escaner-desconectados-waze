@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T09:57","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1099,"sonda":{"cuando":"2026-12-23T09:56","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":151,"lista":[
+{"actualizado":"2026-12-23T11:38","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1145,"sonda":{"cuando":"2026-12-23T11:36","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":162,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -168,5 +168,16 @@
 [343348470,"row",-107.556275,24.648922,1,382,"Sinaloa","","","MisaGm","2019-08-10",1,"2026-12-23T05:42",2,89751],
 [343374482,"row",-107.558178,24.651341,1,148,"Sinaloa","Benito Juárez","Jazmin","jisaacgmx","2017-10-27",1,"2026-12-23T05:42",2,89751],
 [343374488,"row",-107.558295,24.650869,1,141,"Sinaloa","Benito Juárez","Gladiolas","jisaacgmx","2017-10-27",1,"2026-12-23T05:42",2,89751],
-[431103743,"row",-107.43169,24.653761,1,2624,"Sinaloa","","","editorbcmx","2023-06-25",1,"2026-12-23T05:46",3,89753]
+[431103743,"row",-107.43169,24.653761,1,2624,"Sinaloa","","","editorbcmx","2023-06-25",1,"2026-12-23T05:46",3,89753],
+[425221187,"row",-107.569392,24.749601,1,33,"Sinaloa","Campo Balbuena","","editorbcmx","2025-01-19",1,"2026-12-23T10:53",2,90281],
+[320347053,"row",-107.448274,24.725079,1,67,"Sinaloa","El Diez","Quinta","Contrerasf5","2016-11-03",1,"2026-12-23T10:58",3,90283],
+[401905645,"row",-107.445979,24.746729,20,129,"Sinaloa","","Explanada Culiacán","Contrerasf5","2022-11-22",1,"2026-12-23T10:58",2,90283],
+[184037882,"row",-107.38815,24.749691,1,166,"Sinaloa","Culiacán Rosales","Coordilleras de Los Frailes","carloslaso","2021-03-20",1,"2026-12-23T11:00",2,90284],
+[201152016,"row",-107.397627,24.736932,1,46,"Sinaloa","Culiacán Rosales","San Luis","velezss","2026-03-19",1,"2026-12-23T11:00",1,90284],
+[281111242,"row",-107.398084,24.736819,1,50,"Sinaloa","Culiacán Rosales","San Luis","velezss","2026-03-19",1,"2026-12-23T11:00",2,90284],
+[319434910,"row",-107.395449,24.714361,17,993,"Sinaloa","Culiacán Rosales","","carloslaso","2026-11-24",2,"2026-12-23T11:00",3,90284],
+[421832919,"row",-107.384417,24.740891,1,60,"Sinaloa","Culiacán Rosales","Porto Corsica","Contrerasf5","2022-10-21",1,"2026-12-23T11:00",3,90284],
+[425261918,"row",-107.393078,24.710713,1,297,"Sinaloa","Culiacán Rosales","","velezss","2026-03-22",1,"2026-12-23T11:00",2,90284],
+[426095339,"row",-106.936137,24.718063,1,119,"Sinaloa","Los Cedritos","","editorbcmx","2023-02-11",1,"2026-12-23T11:13",3,90291],
+[426095350,"row",-106.934403,24.719074,1,303,"Sinaloa","Los Cedritos","","editorbcmx","2023-02-11",1,"2026-12-23T11:13",3,90291]
 ]}
