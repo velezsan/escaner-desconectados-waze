@@ -52,8 +52,8 @@ jobs:
           SEG_ENTRE_PETICIONES: '8'
           # flechas rojas (lectura pesada), a cuentagotas: cuántas celdas por corrida, repartidas en el tiempo.
           # 22-dic-2026: se empezó con 25 y el mismo día Santiago pidió subir a 50 (9 corridas, cero rechazos).
-          # 23-dic-2026: sube a 75. Siguientes escalones: 100, 250. 0 = ninguna.
-          GIROS_POR_CORRIDA: '75'
+          # 23-dic-2026: sube a 75 y, horas después, a 105 (a pedido de Santiago). Siguiente escalón: 250. 0 = ninguna.
+          GIROS_POR_CORRIDA: '105'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
