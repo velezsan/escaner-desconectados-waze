@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T03:16","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":917,"sonda":{"cuando":"2026-12-23T03:15","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":142,"lista":[
+{"actualizado":"2026-12-23T04:56","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":963,"sonda":{"cuando":"2026-12-23T04:55","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":144,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -158,5 +158,7 @@
 [97500663,"row",-104.625394,24.615875,1,2414,"Durango","","","carloslaso","2026-10-31",1,"2026-12-23T01:51",3,89270],
 [97506113,"row",-104.572051,24.600381,1,10272,"Durango","","","juanfelipep","2018-04-06",1,"2026-12-23T01:51",3,89270],
 [370810857,"row",-101.414641,24.609932,1,23,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",1,89323],
-[370810859,"row",-101.414599,24.610113,1,31,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",2,89323]
+[370810859,"row",-101.414599,24.610113,1,31,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",2,89323],
+[433291926,"row",-100.833198,24.613323,1,122,"Coahuila","","","arielorellana","2023-08-29",1,"2026-12-23T03:18",3,89333],
+[433291938,"row",-100.832243,24.61268,1,147,"Coahuila","","","arielorellana","2023-08-29",1,"2026-12-23T03:18",3,89333]
 ]}
