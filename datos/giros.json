@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T17:28","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1257,"sonda":{"cuando":"2026-12-23T17:27","http":200,"celdas":67},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":193,"lista":[
+{"actualizado":"2026-12-23T19:09","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1322,"sonda":{"cuando":"2026-12-23T19:08","http":200,"celdas":65},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":206,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -211,5 +211,20 @@
 [485857811,"row",-107.446723,24.790951,4,106,"Sinaloa","Culiacán Rosales","","Contrerasf5","2026-10-13",1,"2026-12-23T17:27",2,90813],
 [485858070,"row",-107.430046,24.803644,4,168,"Sinaloa","Culiacán Rosales","","Contrerasf5","2026-10-13",1,"2026-12-23T17:27",2,90813],
 [485858382,"row",-107.455551,24.781938,7,137,"Sinaloa","Culiacán Rosales","Malecón Margen Izquierdo","Contrerasf5","2026-10-13",1,"2026-12-23T17:27",2,90813],
-[486246578,"row",-107.430888,24.806763,2,14,"Sinaloa","Culiacán Rosales","","Contrerasf5","2026-10-23",2,"2026-12-23T17:27",1,90813]
+[486246578,"row",-107.430888,24.806763,2,14,"Sinaloa","Culiacán Rosales","","Contrerasf5","2026-10-23",2,"2026-12-23T17:27",1,90813],
+[160179878,"row",-107.407582,24.795567,1,133,"Sinaloa","Culiacán Rosales","Francisco Javier Mina","carloslaso","2021-04-12",1,"2026-12-23T17:30",2,90814],
+[177457998,"row",-107.389142,24.763295,1,59,"Sinaloa","Culiacán Rosales","Álvaro Obregón","world_p9sx6j79","2026-10-19",1,"2026-12-23T17:30",2,90814],
+[178790010,"row",-107.390578,24.764593,1,69,"Sinaloa","Culiacán Rosales","Av. de las Torres","velezss","2026-03-21",1,"2026-12-23T17:30",2,90814],
+[180411052,"row",-107.384856,24.793632,1,68,"Sinaloa","Culiacán Rosales","Jalisco","Contrerasf5","2022-02-06",1,"2026-12-23T17:30",2,90814],
+[200602790,"row",-107.349772,24.779431,1,29,"Sinaloa","Culiacán Rosales","Pirul","Contrerasf5","2016-06-03",1,"2026-12-23T17:30",3,90814],
+[200859926,"row",-107.392971,24.76294,1,111,"Sinaloa","Culiacán Rosales","Cerro Agua Amarilla","editorbcmx","2023-05-04",1,"2026-12-23T17:30",3,90814],
+[268524362,"row",-107.409147,24.796573,20,141,"Sinaloa","Culiacán Rosales","","Contrerasf5","2015-02-03",3,"2026-12-23T17:30",1,90814],
+[200602790,"row",-107.349772,24.779431,1,29,"Sinaloa","Culiacán Rosales","Pirul","Contrerasf5","2016-06-03",1,"2026-12-23T17:32",3,90815],
+[320844446,"row",-107.339638,24.764314,1,118,"Sinaloa","Culiacán Rosales","","Contrerasf5","2024-06-04",1,"2026-12-23T17:32",3,90815],
+[327148002,"row",-107.338506,24.767451,1,1204,"Sinaloa","Culiacán Rosales","","velezss","2026-03-20",1,"2026-12-23T17:32",3,90815],
+[327148158,"row",-107.332448,24.767903,1,232,"Sinaloa","Culiacán Rosales","","velezss","2026-03-20",1,"2026-12-23T17:32",3,90815],
+[327148159,"row",-107.333938,24.763868,1,1180,"Sinaloa","Culiacán Rosales","","velezss","2026-03-20",1,"2026-12-23T17:32",3,90815],
+[426243220,"row",-107.277058,24.785095,1,86,"Sinaloa","","","editorbcmx","2023-02-15",1,"2026-12-23T17:33",3,90816],
+[426243237,"row",-107.276624,24.78503,1,17,"Sinaloa","","","editorbcmx","2023-02-15",1,"2026-12-23T17:33",3,90816],
+[343978399,"row",-102.941659,24.780297,1,72,"Coahuila","San José del Aguaje","Venustiano Carranza","arielorellana","2022-10-04",1,"2026-12-23T18:47",3,90888]
 ]}
