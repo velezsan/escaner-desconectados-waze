@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T01:36","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":871,"sonda":{"cuando":"2026-12-23T01:34","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":138,"lista":[
+{"actualizado":"2026-12-23T03:16","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":917,"sonda":{"cuando":"2026-12-23T03:15","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":142,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -154,5 +154,9 @@
 [459664206,"row",-99.789696,24.572099,1,102,"Nuevo León","","","arielorellana","2025-05-30",1,"2026-12-22T23:06",3,88821],
 [211131935,"row",-107.925705,24.633424,1,128,"Sinaloa","Altata","Francisco Montes de Oca","Contrerasf5","2016-06-05",1,"2026-12-23T00:32",3,89215],
 [211210857,"row",-107.897785,24.61609,1,62,"Sinaloa","El Tetuán Viejo","","carloslaso","2021-04-18",1,"2026-12-23T00:32",3,89215],
-[344358816,"row",-107.394645,24.588991,1,81,"Sinaloa","Costa Rica","Calle 17","jisaacgmx","2017-11-09",1,"2026-12-23T00:47",2,89224]
+[344358816,"row",-107.394645,24.588991,1,81,"Sinaloa","Costa Rica","Calle 17","jisaacgmx","2017-11-09",1,"2026-12-23T00:47",2,89224],
+[97500663,"row",-104.625394,24.615875,1,2414,"Durango","","","carloslaso","2026-10-31",1,"2026-12-23T01:51",3,89270],
+[97506113,"row",-104.572051,24.600381,1,10272,"Durango","","","juanfelipep","2018-04-06",1,"2026-12-23T01:51",3,89270],
+[370810857,"row",-101.414641,24.609932,1,23,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",1,89323],
+[370810859,"row",-101.414599,24.610113,1,31,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",2,89323]
 ]}
