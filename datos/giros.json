@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T04:56","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":963,"sonda":{"cuando":"2026-12-23T04:55","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":144,"lista":[
+{"actualizado":"2026-12-23T06:37","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1009,"sonda":{"cuando":"2026-12-23T06:36","http":200,"celdas":46},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":151,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -160,5 +160,13 @@
 [370810857,"row",-101.414641,24.609932,1,23,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",1,89323],
 [370810859,"row",-101.414599,24.610113,1,31,"Zacatecas","Concepción del Oro","","juanfelipep","2019-02-17",1,"2026-12-23T03:05",2,89323],
 [433291926,"row",-100.833198,24.613323,1,122,"Coahuila","","","arielorellana","2023-08-29",1,"2026-12-23T03:18",3,89333],
-[433291938,"row",-100.832243,24.61268,1,147,"Coahuila","","","arielorellana","2023-08-29",1,"2026-12-23T03:18",3,89333]
+[433291938,"row",-100.832243,24.61268,1,147,"Coahuila","","","arielorellana","2023-08-29",1,"2026-12-23T03:18",3,89333],
+[437377434,"row",-107.980216,24.655741,1,71,"Sinaloa","Isla Cortés","","velezss","2026-03-21",1,"2026-12-23T05:27",3,89744],
+[457791613,"row",-107.950073,24.656708,1,59,"Sinaloa","Altata","","Contrerasf5","2026-10-19",1,"2026-12-23T05:27",2,89744],
+[457791613,"row",-107.950073,24.656708,1,59,"Sinaloa","Altata","","Contrerasf5","2026-10-19",1,"2026-12-23T05:29",2,89745],
+[304507583,"row",-107.552711,24.648351,1,382,"Sinaloa","","","MisaGm","2019-08-10",1,"2026-12-23T05:42",1,89751],
+[343348470,"row",-107.556275,24.648922,1,382,"Sinaloa","","","MisaGm","2019-08-10",1,"2026-12-23T05:42",2,89751],
+[343374482,"row",-107.558178,24.651341,1,148,"Sinaloa","Benito Juárez","Jazmin","jisaacgmx","2017-10-27",1,"2026-12-23T05:42",2,89751],
+[343374488,"row",-107.558295,24.650869,1,141,"Sinaloa","Benito Juárez","Gladiolas","jisaacgmx","2017-10-27",1,"2026-12-23T05:42",2,89751],
+[431103743,"row",-107.43169,24.653761,1,2624,"Sinaloa","","","editorbcmx","2023-06-25",1,"2026-12-23T05:46",3,89753]
 ]}
