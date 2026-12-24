@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-24T10:12","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":2115,"sonda":{"cuando":"2026-12-24T10:11","http":200,"celdas":86},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":306,"lista":[
+{"actualizado":"2026-12-24T11:52","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":2202,"sonda":{"cuando":"2026-12-24T11:52","http":200,"celdas":87},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":319,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -342,5 +342,23 @@
 [302731277,"row",-108.007264,25.118253,1,125,"Sinaloa","Colonia Agrícola Sinaloa","Francisco Villa","Contrerasf5","2017-10-24",1,"2026-12-24T09:34",3,93984],
 [199100884,"row",-107.942161,25.125026,1,1211,"Sinaloa","","Camino a Palmitas","carloslaso","2022-11-21",1,"2026-12-24T09:35",3,93985],
 [440940288,"row",-105.548052,25.181001,1,248,"Durango","","","velezss","2026-04-08",1,"2026-12-24T10:08",3,94024],
-[440940288,"row",-105.548052,25.181001,1,248,"Durango","","","velezss","2026-04-08",1,"2026-12-24T10:09",3,94025]
+[440940288,"row",-105.548052,25.181001,1,248,"Durango","","","velezss","2026-04-08",1,"2026-12-24T10:09",3,94025],
+[340514988,"row",-104.558829,25.181243,1,26,"Durango","Rodeo","","Jack-aCool","2018-07-12",1,"2026-12-24T10:21",2,94041],
+[360160978,"row",-104.558381,25.181425,1,73,"Durango","Rodeo","Arroyo","juanfelipep","2018-10-20",1,"2026-12-24T10:21",2,94041],
+[379059443,"row",-104.572248,25.173964,8,708,"Durango","","","Jack-aCool","2019-08-13",1,"2026-12-24T10:21",2,94041],
+[97506601,"row",-103.769944,25.213191,1,12447,"Durango","","","arielorellana","2016-09-27",1,"2026-12-24T10:33",3,94054],
+[234673241,"row",-103.758518,25.157803,1,4124,"Durango","","","starmanfpv","2013-10-21",1,"2026-12-24T10:33",3,94054],
+[433565297,"row",-101.110774,25.119582,1,105,"Coahuila","Carneros","","arielorellana","2023-09-05",1,"2026-12-24T10:53",3,94098],
+[433565297,"row",-101.110774,25.119582,1,105,"Coahuila","Carneros","","arielorellana","2023-09-05",1,"2026-12-24T10:54",3,94099],
+[377340043,"row",-100.708799,25.176509,1,292,"Nuevo León","Puerto México","","arielorellana","2019-07-04",1,"2026-12-24T10:58",3,94105],
+[354850712,"row",-99.923834,25.134292,1,336,"Nuevo León","","","arielorellana","2023-05-08",1,"2026-12-24T11:12",3,94118],
+[330671570,"row",-99.835825,25.140885,20,77,"Nuevo León","","","arielorellana","2023-04-14",1,"2026-12-24T11:14",1,94120],
+[380225133,"row",-99.835599,25.140499,20,32,"Nuevo León","","","arielorellana","2023-04-14",1,"2026-12-24T11:14",2,94120],
+[441534740,"row",-99.318319,25.167856,1,86,"Nuevo León","Guadalupe La Joya","","arielorellana","2024-03-18",1,"2026-12-24T11:23",3,94128],
+[441537856,"row",-99.310255,25.179367,1,263,"Nuevo León","","","arielorellana","2024-03-18",1,"2026-12-24T11:23",3,94128],
+[441537856,"row",-99.310255,25.179367,1,263,"Nuevo León","","","arielorellana","2024-03-18",1,"2026-12-24T11:25",3,94129],
+[98182022,"row",-98.942364,25.143458,1,5812,"Nuevo León","","","arielorellana","2018-06-18",1,"2026-12-24T11:30",3,94134],
+[358888463,"row",-98.967366,25.167074,1,2360,"Nuevo León","","","arielorellana","2018-06-18",1,"2026-12-24T11:30",3,94134],
+[460350450,"row",-98.593261,25.119005,1,78,"Tamaulipas","Méndez","","ovilchiszarate","2025-06-13",1,"2026-12-24T11:37",3,94140],
+[378747343,"row",-98.58561,25.120265,1,152,"Tamaulipas","Méndez","Mariano Abasolo","ovilchiszarate","2025-06-12",1,"2026-12-24T11:38",3,94141]
 ]}
