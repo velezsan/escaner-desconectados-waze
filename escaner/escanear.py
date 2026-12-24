@@ -81,7 +81,8 @@ TIPOS_PEDIDOS = ",".join(str(t) for t in sorted(TIPOS))
 # más pesada y Waze la raciona: el 21-dic-2026 aguantó unas 800 seguidas y después contestó
 # 429 ("demasiadas peticiones") durante horas, y con eso se detuvo también la búsqueda de
 # desconectados. Por eso los giros van aparte y a cuentagotas: unas pocas celdas por corrida
-# con la lectura pesada, repartidas a lo largo de la corrida (nunca seguidas). Si Waze dice
+# con la lectura pesada, repartidas a lo largo de la corrida con horario fijo (nunca seguidas;
+# GIROS_POR_CORRIDA es el número que de verdad se hace). Si Waze dice
 # que no a una sola, los giros se detienen y descansan GIROS_ENFRIAMIENTO_H horas; el
 # barrido normal sigue por su cuenta.
 TIPOS_TODOS = "1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22"
@@ -719,14 +720,20 @@ def main():
     giros_cada = GIROS_CADA_SEG if GIROS_CADA_SEG is not None else args.minutos * 60 / (giros_tope + 1)
     siguiente_giro = time.time() + giros_cada
     giros_hechos = 0
+    pet_al_giro = -1        # cuántas peticiones iban al hacer la última lectura pesada
     sonda = None
     while time.time() < limite:
         if args.celdas and hechas >= args.celdas:
             motivo = "tope de celdas"
             break
-        if giros_hechos < giros_tope and time.time() >= siguiente_giro:
+        # Horario fijo: cada lectura pesada toca a su hora aunque la anterior se haya atrasado.
+        # Así el número de la corrida se cumple (antes el atraso se iba sumando y con 120 solo
+        # cabían unas 90). Entre dos pesadas va siempre al menos una petición ligera, y si la
+        # corrida se atora no se reponen de golpe más de una.
+        if giros_hechos < giros_tope and time.time() >= siguiente_giro and cuenta["pet"] != pet_al_giro:
             r = revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, 1)
-            siguiente_giro = time.time() + giros_cada
+            siguiente_giro = max(siguiente_giro + giros_cada, time.time() - giros_cada)
+            pet_al_giro = cuenta["pet"]
             giros_hechos += r["celdas"]
             sonda = {"cuando": r["cuando"], "http": r["http"], "celdas": giros_hechos}
             if r["http"] != 200 or r["celdas"] == 0:
