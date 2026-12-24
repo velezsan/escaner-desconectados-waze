@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-23T22:29","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1488,"sonda":{"cuando":"2026-12-23T22:29","http":200,"celdas":83},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":233,"lista":[
+{"actualizado":"2026-12-24T00:10","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":1579,"sonda":{"cuando":"2026-12-24T00:10","http":200,"celdas":91},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":244,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -258,5 +258,17 @@
 [306469630,"row",-99.575993,24.867834,1,118,"Nuevo León","Linares","Azahares","arielorellana","2021-04-05",1,"2026-12-23T22:27",2,91474],
 [456249958,"row",-99.57717,24.873611,1,41,"Nuevo León","Linares","","arielorellana","2025-03-18",1,"2026-12-23T22:27",3,91474],
 [205565380,"row",-99.549136,24.859478,1,206,"Nuevo León","Linares","Retama","arielorellana","2023-03-06",1,"2026-12-23T22:28",2,91475],
-[376573923,"row",-99.543143,24.852457,20,38,"Nuevo León","","","arielorellana","2026-05-01",4,"2026-12-23T22:28",2,91475]
+[376573923,"row",-99.543143,24.852457,20,38,"Nuevo León","","","arielorellana","2026-05-01",4,"2026-12-23T22:28",2,91475],
+[263248766,"row",-98.141447,24.834489,1,107,"Tamaulipas","San Fernando","Miquihuana","ovilchiszarate","2025-06-11",1,"2026-12-23T22:49",3,91498],
+[263249008,"row",-98.162795,24.852092,1,67,"Tamaulipas","San Fernando","Niños Héroes","ovilchiszarate","2021-03-19",1,"2026-12-23T22:49",2,91498],
+[263251026,"row",-98.155442,24.851547,1,30,"Tamaulipas","San Fernando","Segundo Centenario","HTX11","2022-07-18",1,"2026-12-23T22:49",2,91498],
+[263251941,"row",-98.163299,24.852327,17,60,"Tamaulipas","San Fernando","","ovilchiszarate","2021-03-19",1,"2026-12-23T22:49",1,91498],
+[460206043,"row",-98.134713,24.852593,1,96,"Tamaulipas","San Fernando","Moctezuma","ovilchiszarate","2025-06-10",1,"2026-12-23T22:49",3,91498],
+[460250722,"row",-98.14188,24.83402,1,87,"Tamaulipas","San Fernando","","ovilchiszarate","2025-06-11",1,"2026-12-23T22:49",3,91498],
+[460251072,"row",-98.148469,24.826524,1,50,"Tamaulipas","San Fernando","","ovilchiszarate","2025-06-11",1,"2026-12-23T22:49",3,91498],
+[460251074,"row",-98.147946,24.826316,1,106,"Tamaulipas","San Fernando","","ovilchiszarate","2025-06-11",1,"2026-12-23T22:49",3,91498],
+[430989815,"row",-107.610465,24.883885,1,1795,"Sinaloa","","","editorbcmx","2023-06-21",1,"2026-12-23T23:13",3,91870],
+[398317726,"row",-107.319971,24.895577,1,248,"Sinaloa","Agua Blanca (Culiacán)","","editorbcmx","2020-12-06",1,"2026-12-23T23:19",3,91875],
+[351821849,"row",-105.026271,24.906586,1,221,"Durango","Jardín de Flores","","juanfelipep","2018-02-20",1,"2026-12-23T23:46",3,91913],
+[441906800,"row",-105.018417,24.906597,1,1366,"Durango","","","editorbcmx","2024-03-30",1,"2026-12-23T23:46",3,91913]
 ]}
