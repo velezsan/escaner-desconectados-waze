@@ -56,7 +56,8 @@ jobs:
           # 24-dic-2026: el número dejó de alcanzarse (con 120 se hacían unas 90). Se corrige el reparto para que
           # sea real y queda en 105: lo que diga aquí es lo que se hace. Santiago lo sube por escalones. 0 = ninguna.
           # 24-dic-2026 (noche): 9 corridas con 105 reales, cero rechazos. Sube a 130. Siguientes: 165, 200, 250.
-          GIROS_POR_CORRIDA: '130'
+          # 25-dic-2026: 4 corridas con 130 reales, cero rechazos. Sube a 165.
+          GIROS_POR_CORRIDA: '165'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
