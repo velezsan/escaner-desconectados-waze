@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-25T17:58","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":4299,"sonda":{"cuando":"2026-12-25T17:57","http":200,"celdas":165},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1027,"lista":[
+{"actualizado":"2026-12-25T19:38","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":4464,"sonda":{"cuando":"2026-12-25T19:38","http":200,"celdas":165},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1045,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1175,5 +1175,23 @@
 [485357498,"row",-100.212084,25.984703,1,228,"Nuevo León","","","arielorellana","2026-10-01",1,"2026-12-25T17:27",2,101533],
 [160900235,"row",-100.162229,25.967435,1,59,"Nuevo León","Ciénega de Flores","Colima","arielorellana","2022-12-08",1,"2026-12-25T17:27",3,101534],
 [254017329,"row",-100.171912,25.966621,1,17,"Nuevo León","Ciénega de Flores","José María Mier","arielorellana","2021-05-03",1,"2026-12-25T17:27",2,101534],
-[454536095,"row",-100.178752,25.968369,17,74,"Nuevo León","Ciénega de Flores","","arielorellana","2025-02-12",1,"2026-12-25T17:27",3,101534]
+[454536095,"row",-100.178752,25.968369,17,74,"Nuevo León","Ciénega de Flores","","arielorellana","2025-02-12",1,"2026-12-25T17:27",3,101534],
+[236709177,"row",-99.616997,26.074327,1,112,"Nuevo León","Ciudad Cerralvo","Presidentes","arielorellana","2025-04-24",1,"2026-12-25T18:48",3,102073],
+[466363692,"row",-98.770014,26.022095,17,26,"Nuevo León","","","arielorellana","2025-10-13",1,"2026-12-25T18:55",3,102087],
+[466363694,"row",-98.769746,26.022701,17,84,"Nuevo León","","","arielorellana","2025-10-13",1,"2026-12-25T18:55",3,102087],
+[98183003,"row",-98.516672,26.037026,1,9333,"Tamaulipas","","","carloslaso","2015-04-09",1,"2026-12-25T18:56",3,102092],
+[98183077,"row",-98.495984,26.065953,1,4823,"Tamaulipas","","","carloslaso","2015-04-09",1,"2026-12-25T18:56",3,102092],
+[98183078,"row",-98.507537,26.09765,1,4224,"Tamaulipas","","","Inactive User","2016-01-13",1,"2026-12-25T18:56",3,102092],
+[141062685,"usa",-98.351308,26.051642,1,100,"Tamaulipas","Reynosa","Mangos","velezss","2026-05-13",2,"2026-12-25T18:57",2,102094],
+[141123143,"usa",-98.351804,26.060117,1,22,"Tamaulipas","Reynosa","Isaac","velezss","2026-05-13",2,"2026-12-25T18:57",1,102094],
+[252995725,"usa",-98.360135,26.069937,2,21,"Tamaulipas","Reynosa","","editorbcmx","2025-05-28",2,"2026-12-25T18:57",2,102094],
+[293074561,"usa",-98.351545,26.060117,17,47,"Tamaulipas","Reynosa","","arturoae","2020-09-11",1,"2026-12-25T18:57",2,102094],
+[507071523,"usa",-98.36692,26.053648,20,17,"Tamaulipas","Reynosa","","arturoae","2020-09-11",3,"2026-12-25T18:57",2,102094],
+[509506237,"usa",-98.377378,26.067545,17,23,"Tamaulipas","Reynosa","","editorbcmx","2019-09-25",1,"2026-12-25T18:57",2,102094],
+[537375733,"usa",-98.366069,26.038032,20,57,"Tamaulipas","Reynosa","Estacionamiento Panasonic","editorbcmx","2025-07-09",1,"2026-12-25T18:57",3,102094],
+[98269340,"usa",-98.10718,26.04489,1,4324,"Tamaulipas","","","ialatorre14","2019-08-30",1,"2026-12-25T18:58",3,102098],
+[98269346,"usa",-98.143621,26.044207,8,2968,"Tamaulipas","","","Inactive User","2016-01-02",1,"2026-12-25T18:58",1,102098],
+[516941085,"usa",-98.128788,26.029431,8,3300,"Tamaulipas","","","editorbcmx","2019-07-16",1,"2026-12-25T18:58",2,102098],
+[343986669,"row",-109.170517,26.11632,1,118,"Sinaloa","Bolsa de Tosalibampo Uno","","editorbcmx","2022-08-05",1,"2026-12-25T19:06",3,102444],
+[360652872,"row",-106.959085,26.086376,1,75,"Chihuahua","Guadalupe y Calvo","Cerro del Triste","velezss","2026-08-02",1,"2026-12-25T19:17",3,102481]
 ]}
