@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-25T14:37","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":4067,"sonda":{"cuando":"2026-12-25T14:37","http":200,"celdas":165},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":994,"lista":[
+{"actualizado":"2026-12-25T16:18","malla":[530,305,0.06],"vuelta":1,"celdas_total":49790,"celdas_revisadas":4134,"sonda":{"cuando":"2026-12-25T15:19","http":0,"celdas":67},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1007,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1139,5 +1139,19 @@
 [266480995,"row",-111.357003,25.939765,1,42,"Baja California Sur","Nopoló","Paseo Misión de Loreto","velezss","2026-08-02",1,"2026-12-25T14:11",1,100818],
 [355048608,"row",-111.356899,25.939957,1,13,"Baja California Sur","Nopoló","","velezss","2026-03-09",1,"2026-12-25T14:11",2,100818],
 [192576459,"row",-109.169642,25.913047,1,53,"Sinaloa","Ahome","Avenida 17","editorbcmx","2023-03-27",1,"2026-12-25T14:14",2,100854],
-[431244977,"row",-109.175697,25.92264,1,179,"Sinaloa","Ahome","Ignacio Allende","editorbcmx","2023-06-29",1,"2026-12-25T14:14",3,100854]
+[431244977,"row",-109.175697,25.92264,1,179,"Sinaloa","Ahome","Ignacio Allende","editorbcmx","2023-06-29",1,"2026-12-25T14:14",3,100854],
+[345204709,"row",-105.220789,25.913108,1,253,"Durango","Indé","","editorbcmx","2024-02-13",1,"2026-12-25T14:43",3,100920],
+[400927557,"row",-103.232199,25.944145,1,202,"Coahuila","San Salvador de Arriba","","arielorellana","2021-02-18",1,"2026-12-25T14:55",3,100953],
+[209530170,"row",-100.357411,25.935001,1,83,"Nuevo León","El Carmen","Alfredo V. Bonfil","arielorellana","2025-12-17",1,"2026-12-25T15:11",3,101001],
+[209920488,"row",-100.352872,25.938058,1,113,"Nuevo León","El Carmen","Sierra","arielorellana","2024-08-31",1,"2026-12-25T15:11",3,101001],
+[209920496,"row",-100.353627,25.937546,1,38,"Nuevo León","El Carmen","Selva","arielorellana","2024-08-31",1,"2026-12-25T15:11",3,101001],
+[447490485,"row",-100.353723,25.937307,1,31,"Nuevo León","El Carmen","","arielorellana","2024-08-31",1,"2026-12-25T15:11",3,101001],
+[447490487,"row",-100.353374,25.937498,1,51,"Nuevo León","El Carmen","","arielorellana","2024-08-31",1,"2026-12-25T15:11",3,101001],
+[160950782,"row",-100.224947,25.905153,7,97,"Nuevo León","Los Pilares (Salinas Victoria)","","arielorellana","2026-09-29",3,"2026-12-25T15:12",2,101003],
+[453931228,"row",-100.22747,25.950637,1,219,"Nuevo León","","","arielorellana","2025-01-31",1,"2026-12-25T15:12",3,101003],
+[453931302,"row",-100.231308,25.95925,1,173,"Nuevo León","","","arielorellana","2025-01-31",1,"2026-12-25T15:12",2,101003],
+[453931303,"row",-100.230918,25.955997,1,566,"Nuevo León","","","arielorellana","2025-01-31",1,"2026-12-25T15:12",1,101003],
+[453932430,"row",-100.245534,25.900901,20,19,"Nuevo León","","","arielorellana","2025-01-31",1,"2026-12-25T15:12",3,101003],
+[186851943,"row",-100.191791,25.950245,1,203,"Nuevo León","Villas del Norte","Conejos","arielorellana","2017-08-14",1,"2026-12-25T15:13",2,101004],
+[407791048,"row",-100.192305,25.915373,1,153,"Nuevo León","","","arielorellana","2023-08-02",1,"2026-12-25T15:13",1,101004]
 ]}
