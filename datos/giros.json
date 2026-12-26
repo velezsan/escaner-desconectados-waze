@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-26T17:22","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4784,"sonda":{"cuando":"2026-12-26T17:21","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1060,"lista":[
+{"actualizado":"2026-12-26T19:03","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4889,"sonda":{"cuando":"2026-12-26T19:02","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1066,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1209,5 +1209,11 @@
 [251649796,"row",-100.107022,26.195991,1,224,"Nuevo León","","Antigua Carretera A LAREDO","galmague","2014-05-05",1,"2026-12-26T14:11",2,103125],
 [251649798,"row",-100.111967,26.199047,1,1660,"Nuevo León","","","arielorellana","2018-03-22",1,"2026-12-26T14:11",1,103125],
 [198057958,"row",-99.528296,26.308016,1,457,"Nuevo León","Agualeguas","","arielorellana","2017-09-22",1,"2026-12-26T17:14",2,104195],
-[457652821,"row",-99.544524,26.310671,1,139,"Nuevo León","Agualeguas","Lerdo de Tejada","arielorellana","2025-04-21",1,"2026-12-26T17:14",3,104195]
+[457652821,"row",-99.544524,26.310671,1,139,"Nuevo León","Agualeguas","Lerdo de Tejada","arielorellana","2025-04-21",1,"2026-12-26T17:14",3,104195],
+[232678702,"row",-109.140636,26.362804,1,125,"Sonora","Agiabampo Uno","","MapRaidMX","2016-02-23",1,"2026-12-26T17:31",3,104565],
+[302109768,"row",-99.939426,26.346584,1,57,"Nuevo León","Buena Vista (Sabinas Hidalgo)","","arielorellana","2018-10-25",1,"2026-12-26T18:43",3,104718],
+[476308815,"row",-99.915235,26.352915,1,59,"Nuevo León","Rancho Nuevo","","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
+[476308819,"row",-99.915096,26.353669,1,110,"Nuevo León","Rancho Nuevo","Miguel Hidalgo","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
+[476308822,"row",-99.915519,26.353241,1,70,"Nuevo León","Rancho Nuevo","Aldama","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
+[476308823,"row",-99.914781,26.353105,1,80,"Nuevo León","Rancho Nuevo","Aldama","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718]
 ]}
