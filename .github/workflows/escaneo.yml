@@ -57,7 +57,10 @@ jobs:
           # sea real y queda en 105: lo que diga aquí es lo que se hace. Santiago lo sube por escalones. 0 = ninguna.
           # 24-dic-2026 (noche): 9 corridas con 105 reales, cero rechazos. Sube a 130. Siguientes: 165, 200, 250.
           # 25-dic-2026: 4 corridas con 130 reales, cero rechazos. Sube a 165.
-          GIROS_POR_CORRIDA: '165'
+          # 25-dic-2026, 20:46 UTC: con 165 Waze contestó 429 a una lectura pesada (iban 672 en 8 h con 165 y
+          # unas 1,850 en las últimas 24 h). El freno funcionó: descanso de 24 h y lo ligero siguió normal.
+          # Al regresar se baja a 105, lo último que corrió muchas horas sin rechazo. No subir sin ver un día entero limpio.
+          GIROS_POR_CORRIDA: '105'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
