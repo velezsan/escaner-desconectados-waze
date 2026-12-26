@@ -91,6 +91,14 @@ GIROS_POR_CORRIDA = int(os.environ.get("GIROS_POR_CORRIDA", "1") or 0)
 _cada = os.environ.get("GIROS_CADA_SEG", "").strip()
 GIROS_CADA_SEG = float(_cada) if _cada else None
 GIROS_ENFRIAMIENTO_H = float(os.environ.get("GIROS_ENFRIAMIENTO_H", "24") or 24)
+# Para levantar a mano un descanso que ya está corriendo: fecha y hora UTC (2026-12-26T21:00:00Z).
+# Se perdona el descanso que termine antes de ese momento; uno nuevo (otro rechazo) sí se respeta.
+def _a_epoca(txt):
+    try:
+        return datetime.fromisoformat(txt.strip().replace("Z", "+00:00")).timestamp() if txt.strip() else 0
+    except ValueError:
+        return 0
+GIROS_PERDONAR_PAUSA_HASTA = _a_epoca(os.environ.get("GIROS_PERDONAR_PAUSA_HASTA", ""))
 SIN_SALIDA, SIN_ENTRADA = 1, 2
 
 # Freno para Waze: segundos mínimos entre una petición y la siguiente.
@@ -714,6 +722,10 @@ def main():
     # Los giros (lectura pesada): pocos por corrida y repartidos, uno cada tantos minutos.
     giros_tope = GIROS_POR_CORRIDA
     pausa = e.get("giros_pausa_hasta") or 0
+    if pausa and time.time() < pausa <= GIROS_PERDONAR_PAUSA_HASTA:
+        log("Giros: se levanta el descanso antes de tiempo, por indicación (GIROS_PERDONAR_PAUSA_HASTA).")
+        e.pop("giros_pausa_hasta", None)
+        pausa = 0
     if giros_tope > 0 and time.time() < pausa:
         log(f"Giros: en descanso {round((pausa - time.time()) / 3600, 1)} h más; Waze se negó la última vez.")
         giros_tope = 0
