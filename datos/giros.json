@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-26T19:03","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4889,"sonda":{"cuando":"2026-12-26T19:02","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1066,"lista":[
+{"actualizado":"2026-12-26T20:43","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4994,"sonda":{"cuando":"2026-12-26T20:42","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1072,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1215,5 +1215,11 @@
 [476308815,"row",-99.915235,26.352915,1,59,"Nuevo León","Rancho Nuevo","","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
 [476308819,"row",-99.915096,26.353669,1,110,"Nuevo León","Rancho Nuevo","Miguel Hidalgo","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
 [476308822,"row",-99.915519,26.353241,1,70,"Nuevo León","Rancho Nuevo","Aldama","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
-[476308823,"row",-99.914781,26.353105,1,80,"Nuevo León","Rancho Nuevo","Aldama","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718]
+[476308823,"row",-99.914781,26.353105,1,80,"Nuevo León","Rancho Nuevo","Aldama","arielorellana","2026-05-10",1,"2026-12-26T18:43",3,104718],
+[430288548,"row",-108.717499,26.433448,1,1502,"Sinaloa","","","editorbcmx","2023-06-01",2,"2026-12-26T19:08",2,105102],
+[426703994,"row",-108.287897,26.389551,1,153,"Sinaloa","San José de los Pericos","","editorbcmx","2023-02-24",1,"2026-12-26T19:15",3,105109],
+[426706542,"row",-108.199412,26.442344,1,115,"Sinaloa","","","editorbcmx","2023-02-24",1,"2026-12-26T19:15",3,105110],
+[345903427,"row",-105.509101,26.439813,1,53,"Durango","Villa Ocampo","","editorbcmx","2024-02-03",1,"2026-12-26T19:33",3,105155],
+[212003829,"row",-105.40656,26.396824,1,254,"Durango","Villa las Nieves","","editorbcmx","2024-02-03",1,"2026-12-26T19:34",3,105157],
+[469440451,"row",-100.328771,26.42368,17,830,"Nuevo León","","","arielorellana","2025-12-18",2,"2026-12-26T20:09",3,105242]
 ]}
