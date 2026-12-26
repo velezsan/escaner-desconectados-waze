@@ -61,6 +61,9 @@ jobs:
           # unas 1,850 en las últimas 24 h). El freno funcionó: descanso de 24 h y lo ligero siguió normal.
           # Al regresar se baja a 105, lo último que corrió muchas horas sin rechazo. No subir sin ver un día entero limpio.
           GIROS_POR_CORRIDA: '105'
+          # 26-dic-2026: Santiago pidió levantar antes de tiempo el descanso del 25 (llevaba 17 de 24 h).
+          # Solo perdona ese descanso (terminaba a las 20:46 UTC); un rechazo nuevo vuelve a descansar 24 h.
+          GIROS_PERDONAR_PAUSA_HASTA: '2026-12-26T21:00:00Z'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
