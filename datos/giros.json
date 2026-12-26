@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-26T14:02","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4574,"sonda":{"cuando":"2026-12-25T20:45","http":429,"celdas":110},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1056,"lista":[
+{"actualizado":"2026-12-26T15:42","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":4679,"sonda":{"cuando":"2026-12-26T15:41","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1058,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1204,5 +1204,8 @@
 [236700699,"row",-99.603298,26.088179,1,69,"Nuevo León","Ciudad Cerralvo","Plutarco Elías Calles","arielorellana","2023-03-08",1,"2026-12-25T19:53",1,102604],
 [98183100,"row",-98.630044,26.121223,1,8119,"Tamaulipas","","","Inactive User","2016-01-07",1,"2026-12-25T20:00",3,102619],
 [98183107,"row",-98.666195,26.103097,1,1869,"Tamaulipas","","","ialatorre14","2019-08-08",1,"2026-12-25T20:00",3,102619],
-[299627509,"row",-98.621624,26.103225,1,7048,"Tamaulipas","","","Inactive User","2016-01-07",1,"2026-12-25T20:00",3,102619]
+[299627509,"row",-98.621624,26.103225,1,7048,"Tamaulipas","","","Inactive User","2016-01-07",1,"2026-12-25T20:00",3,102619],
+[328863120,"row",-100.433456,26.14104,1,498,"Nuevo León","","San Juan del Pesquerineño","arielorellana","2017-04-06",1,"2026-12-26T14:06",2,103120],
+[251649796,"row",-100.107022,26.195991,1,224,"Nuevo León","","Antigua Carretera A LAREDO","galmague","2014-05-05",1,"2026-12-26T14:11",2,103125],
+[251649798,"row",-100.111967,26.199047,1,1660,"Nuevo León","","","arielorellana","2018-03-22",1,"2026-12-26T14:11",1,103125]
 ]}
