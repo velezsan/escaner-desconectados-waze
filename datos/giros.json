@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T13:26","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6044,"sonda":{"cuando":"2026-12-27T13:25","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1227,"lista":[
+{"actualizado":"2026-12-27T15:00","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6143,"sonda":{"cuando":"2026-12-27T15:00","http":200,"celdas":99},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1244,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1403,5 +1403,22 @@
 [354256353,"row",-106.28704,27.025166,1,4418,"Chihuahua","","","juanfelipep","2018-03-23",1,"2026-12-27T12:55",3,110972],
 [360760640,"row",-106.259407,27.056603,1,75,"Chihuahua","El Tule","","editorbcmx","2025-10-06",1,"2026-12-27T12:56",3,110973],
 [360760669,"row",-106.258827,27.056748,1,87,"Chihuahua","El Tule","","editorbcmx","2025-10-06",1,"2026-12-27T12:56",3,110973],
-[466058479,"row",-106.265785,27.054354,1,33,"Chihuahua","El Tule","","editorbcmx","2025-10-06",1,"2026-12-27T12:56",3,110973]
+[466058479,"row",-106.265785,27.054354,1,33,"Chihuahua","El Tule","","editorbcmx","2025-10-06",1,"2026-12-27T12:56",3,110973],
+[318486234,"row",-101.534124,27.05091,1,109,"Coahuila","San Buenaventura","Josefa Ortíz de Dominguez","arielorellana","2023-10-16",1,"2026-12-27T13:35",1,111051],
+[407049212,"row",-101.534864,27.050948,1,13,"Coahuila","San Buenaventura","Ignacio Allende","arielorellana","2021-08-11",1,"2026-12-27T13:35",2,111051],
+[431790177,"row",-109.943097,27.153275,1,2034,"Sonora","","","carloslaso","2023-07-17",1,"2026-12-27T14:06",3,111441],
+[346023499,"row",-109.440277,27.135287,1,261,"Sonora","Rosales","","waze-maint-bot","2022-07-06",1,"2026-12-27T14:14",3,111450],
+[434020345,"row",-109.426138,27.125582,1,1029,"Sonora","","","carloslaso","2023-09-17",1,"2026-12-27T14:14",3,111450],
+[237771509,"row",-109.135586,27.151068,1,93,"Sonora","","","carloslaso","2016-02-26",1,"2026-12-27T14:17",3,111455],
+[237764357,"row",-109.037902,27.171381,1,2662,"Sonora","","","carloslaso","2018-05-12",1,"2026-12-27T14:18",3,111456],
+[434021234,"row",-109.031905,27.15864,1,698,"Sonora","","","carloslaso","2023-09-18",1,"2026-12-27T14:18",3,111456],
+[237766029,"row",-108.990573,27.115162,1,60,"Sonora","Nuevo Piedras Verdes","","carloslaso","2016-02-26",1,"2026-12-27T14:19",3,111457],
+[237766041,"row",-108.991203,27.115112,1,110,"Sonora","Nuevo Piedras Verdes","","carloslaso","2016-02-26",1,"2026-12-27T14:19",2,111457],
+[237766469,"row",-108.990692,27.115418,1,12,"Sonora","Nuevo Piedras Verdes","","carloslaso","2016-02-26",1,"2026-12-27T14:19",1,111457],
+[237769123,"row",-109.007171,27.160123,20,27,"Sonora","","","carloslaso","2016-01-16",1,"2026-12-27T14:19",2,111457],
+[237361428,"row",-108.961711,27.16195,1,170,"Sonora","El Tabelo","","MapRaidMX","2016-02-06",1,"2026-12-27T14:20",3,111458],
+[237361497,"row",-108.960784,27.162072,1,41,"Sonora","El Tabelo","","MapRaidMX","2016-02-06",1,"2026-12-27T14:20",3,111458],
+[348732300,"row",-108.802395,27.145745,1,128,"Sonora","Munihuaza","","blakviper","2018-01-09",1,"2026-12-27T14:21",3,111460],
+[271929256,"row",-104.90801,27.132631,1,45,"Chihuahua","Jiménez","División del Norte","juanfelipep","2018-06-05",1,"2026-12-27T14:58",2,111525],
+[337325397,"row",-104.923242,27.130846,1,113,"Chihuahua","Jiménez","Ignacio Zaragoza","juanfelipep","2018-06-05",1,"2026-12-27T14:58",2,111525]
 ]}
