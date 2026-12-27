@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T01:44","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":5309,"sonda":{"cuando":"2026-12-27T01:43","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1097,"lista":[
+{"actualizado":"2026-12-27T03:24","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":5414,"sonda":{"cuando":"2026-12-27T03:23","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1102,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1250,5 +1250,11 @@
 [236512303,"row",-109.24567,26.63635,1,184,"Sonora","Sirebampo","","carloslaso","2016-02-26",1,"2026-12-27T00:51",3,107213],
 [236513819,"row",-109.240799,26.635927,1,151,"Sonora","Sirebampo","","carloslaso","2016-02-26",1,"2026-12-27T00:51",3,107213],
 [237289822,"row",-108.800445,26.631713,1,36,"Sonora","El Salado","","carloslaso","2016-02-26",1,"2026-12-27T00:55",3,107220],
-[455583699,"row",-106.219016,26.660749,1,634,"Chihuahua","","Escuela Amado Nervo","editorbcmx","2025-03-02",1,"2026-12-27T01:08",3,107263]
+[455583699,"row",-106.219016,26.660749,1,634,"Chihuahua","","Escuela Amado Nervo","editorbcmx","2025-03-02",1,"2026-12-27T01:08",3,107263],
+[190436983,"row",-109.272125,26.732849,1,245,"Sonora","Jopopaco","","MapRaidMX","2016-02-23",1,"2026-12-27T02:06",3,107742],
+[190436983,"row",-109.272125,26.732849,1,245,"Sonora","Jopopaco","","MapRaidMX","2016-02-23",1,"2026-12-27T02:07",3,107743],
+[468129043,"row",-105.636817,26.741149,1,31,"Chihuahua","","","editorbcmx","2025-11-20",3,"2026-12-27T02:38",3,107803],
+[468129046,"row",-105.628507,26.735563,1,2199,"Chihuahua","","","editorbcmx","2025-11-20",3,"2026-12-27T02:38",3,107803],
+[468156707,"row",-105.453935,26.683336,1,29,"Chihuahua","Santa Rosalía (La Maroma)","","editorbcmx","2025-11-20",1,"2026-12-27T02:41",3,107806],
+[517434262,"usa",-99.361971,26.668893,2,2276,"Tamaulipas","","","ialatorre14","2019-08-18",2,"2026-12-27T03:21",2,107908]
 ]}
