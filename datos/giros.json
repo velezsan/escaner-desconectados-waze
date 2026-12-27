@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T06:45","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":5624,"sonda":{"cuando":"2026-12-27T06:44","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1145,"lista":[
+{"actualizado":"2026-12-27T08:25","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":5729,"sonda":{"cuando":"2026-12-27T08:24","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1151,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1313,5 +1313,11 @@
 [468129417,"row",-105.818362,26.806636,1,27,"Chihuahua","Santa Bárbara","","editorbcmx","2025-11-20",1,"2026-12-27T06:00",3,108860],
 [467337955,"row",-105.432855,26.809998,1,572,"Chihuahua","Ciénega de Ceniceros","Francisco I. Madero","editorbcmx","2025-11-03",1,"2026-12-27T06:05",3,108866],
 [467342682,"row",-105.473481,26.828227,1,9000,"Chihuahua","","","editorbcmx","2025-11-03",1,"2026-12-27T06:05",3,108866],
-[467342052,"row",-105.202608,26.815406,1,1680,"Chihuahua","","","editorbcmx","2025-11-03",1,"2026-12-27T06:09",3,108870]
+[467342052,"row",-105.202608,26.815406,1,1680,"Chihuahua","","","editorbcmx","2025-11-03",1,"2026-12-27T06:09",3,108870],
+[355438158,"row",-111.974377,26.898109,1,69,"Baja California Sur","Heroica Mulegé","","editorbcmx","2018-04-13",1,"2026-12-27T06:57",3,109287],
+[267948029,"row",-109.639738,26.884137,1,124,"Sonora","El Salitral","","carloslaso","2016-06-26",1,"2026-12-27T07:02",3,109326],
+[236646758,"row",-109.430499,26.864648,1,111,"Sonora","Los Buayums","","carloslaso","2016-02-26",1,"2026-12-27T07:06",3,109330],
+[98055006,"row",-107.083981,26.863897,1,3214,"Chihuahua","","","velezss","2016-03-21",1,"2026-12-27T07:36",3,109369],
+[441953129,"row",-107.018131,26.902218,1,686,"Chihuahua","","","velezss","2024-03-31",1,"2026-12-27T07:37",3,109370],
+[201906774,"row",-105.678285,26.908089,1,152,"Chihuahua","Hidalgo del Parral","Piñonero","anime_imir","2020-08-19",1,"2026-12-27T07:53",3,109392]
 ]}
