@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T21:00","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6518,"sonda":{"cuando":"2026-12-27T21:00","http":200,"celdas":15},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1280,"lista":[
+{"actualizado":"2026-12-27T22:41","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6623,"sonda":{"cuando":"2026-12-27T22:40","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1292,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1468,5 +1468,19 @@
 [98188496,"row",-109.600669,27.36391,1,6964,"Sonora","","","blakviper","2015-04-08",1,"2026-12-27T19:32",3,113037],
 [349113024,"row",-109.178275,27.312057,1,77,"Sonora","Las Minitas","","blakviper","2018-01-15",1,"2026-12-27T19:39",3,113044],
 [98188468,"row",-113.185039,27.343544,1,13617,"Baja California Sur","","","scheibemx","2017-08-04",1,"2026-12-27T20:59",3,113506],
-[98188469,"row",-113.241091,27.378569,1,4707,"Baja California Sur","","","scheibemx","2016-03-17",1,"2026-12-27T20:59",3,113506]
+[98188469,"row",-113.241091,27.378569,1,4707,"Baja California Sur","","","scheibemx","2016-03-17",1,"2026-12-27T20:59",3,113506],
+[98188497,"row",-110.371892,27.390952,1,1801,"Sonora","","","carloslaso","2023-07-09",1,"2026-12-27T21:12",3,113554],
+[233799226,"row",-110.383856,27.390913,1,1299,"Sonora","","","carloslaso","2019-05-18",1,"2026-12-27T21:12",3,113554],
+[234257543,"row",-110.160597,27.360973,1,141,"Sonora","","","carloslaso","2016-02-26",1,"2026-12-27T21:16",2,113558],
+[254065003,"row",-109.896375,27.363931,1,57,"Sonora","El Tobarito","Av. Samuel Ocaña García","MapRaidMX","2016-02-23",1,"2026-12-27T21:20",3,113562],
+[262321275,"row",-109.809345,27.374107,1,130,"Sonora","Ejido Francisco Villa","","carloslaso","2023-02-11",1,"2026-12-27T21:21",3,113563],
+[262324297,"row",-109.80869,27.373759,1,84,"Sonora","Ejido Francisco Villa","Benito Juárez García","carloslaso","2023-02-11",1,"2026-12-27T21:21",3,113563],
+[262321275,"row",-109.809345,27.374107,1,130,"Sonora","Ejido Francisco Villa","","carloslaso","2023-02-11",1,"2026-12-27T21:22",3,113564],
+[262324297,"row",-109.80869,27.373759,1,84,"Sonora","Ejido Francisco Villa","Benito Juárez García","carloslaso","2023-02-11",1,"2026-12-27T21:22",3,113564],
+[262324440,"row",-109.796867,27.360038,1,196,"Sonora","","","carloslaso","2019-11-26",1,"2026-12-27T21:22",3,113564],
+[262324441,"row",-109.798089,27.36102,1,231,"Sonora","","","carloslaso","2019-11-26",1,"2026-12-27T21:22",3,113564],
+[262325310,"row",-109.716649,27.36331,1,145,"Sonora","Guadalupe de Juárez","","carloslaso","2016-06-26",1,"2026-12-27T21:23",3,113565],
+[262325578,"row",-109.721389,27.360086,1,144,"Sonora","Guadalupe de Juárez","","carloslaso","2016-06-26",1,"2026-12-27T21:23",3,113565],
+[98183812,"row",-100.08823,27.449994,1,24716,"Nuevo León","","","carloslaso","2015-11-13",1,"2026-12-27T22:34",3,113725],
+[98183880,"row",-100.130818,27.458949,1,28541,"Nuevo León","","","arturoae","2015-04-06",1,"2026-12-27T22:34",3,113725]
 ]}
