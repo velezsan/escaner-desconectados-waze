@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T20:46","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6503,"sonda":{"cuando":"2026-12-27T20:45","http":200,"celdas":25},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1278,"lista":[
+{"actualizado":"2026-12-27T21:00","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6518,"sonda":{"cuando":"2026-12-27T21:00","http":200,"celdas":15},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1280,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1466,5 +1466,7 @@
 [262386489,"row",-109.758188,27.316569,1,128,"Sonora","Etchohuaquila","","MapRaidMX","2016-02-23",1,"2026-12-27T19:29",3,113034],
 [98188450,"row",-109.570435,27.336858,1,2576,"Sonora","","","carloslaso","2016-01-19",1,"2026-12-27T19:32",3,113037],
 [98188496,"row",-109.600669,27.36391,1,6964,"Sonora","","","blakviper","2015-04-08",1,"2026-12-27T19:32",3,113037],
-[349113024,"row",-109.178275,27.312057,1,77,"Sonora","Las Minitas","","blakviper","2018-01-15",1,"2026-12-27T19:39",3,113044]
+[349113024,"row",-109.178275,27.312057,1,77,"Sonora","Las Minitas","","blakviper","2018-01-15",1,"2026-12-27T19:39",3,113044],
+[98188468,"row",-113.185039,27.343544,1,13617,"Baja California Sur","","","scheibemx","2017-08-04",1,"2026-12-27T20:59",3,113506],
+[98188469,"row",-113.241091,27.378569,1,4707,"Baja California Sur","","","scheibemx","2016-03-17",1,"2026-12-27T20:59",3,113506]
 ]}
