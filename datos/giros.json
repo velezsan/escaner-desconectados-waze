@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-27T23:46","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6691,"sonda":{"cuando":"2026-12-27T23:45","http":200,"celdas":68},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1302,"lista":[
+{"actualizado":"2026-12-28T01:15","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6785,"sonda":{"cuando":"2026-12-28T01:15","http":200,"celdas":94},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1319,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1492,5 +1492,22 @@
 [433269119,"row",-109.984315,27.427062,1,2086,"Sonora","","","carloslaso","2023-08-29",1,"2026-12-27T23:02",3,114090],
 [433269123,"row",-109.995048,27.42734,1,193,"Sonora","","","carloslaso","2023-08-29",1,"2026-12-27T23:02",3,114090],
 [234172540,"row",-109.974437,27.421389,1,133,"Sonora","Ejido Guadalupe Victoria","Calle 4","carloslaso","2016-06-26",1,"2026-12-27T23:03",3,114091],
-[456031455,"row",-109.888956,27.4587,1,346,"Sonora","Ciudad Obregón","University Road","velezss","2026-01-24",1,"2026-12-27T23:04",2,114092]
+[456031455,"row",-109.888956,27.4587,1,346,"Sonora","Ciudad Obregón","University Road","velezss","2026-01-24",1,"2026-12-27T23:04",2,114092],
+[98189429,"row",-110.116082,27.462055,1,182,"Sonora","Francisco Javier Mina (Campo 60)","Casildo Encinas","MapRaidMX","2016-02-06",1,"2026-12-28T00:44",3,114618],
+[98189453,"row",-110.116089,27.463223,1,187,"Sonora","Francisco Javier Mina (Campo 60)","Francisco Galaviz","MapRaidMX","2016-02-06",1,"2026-12-28T00:44",3,114618],
+[258199002,"row",-110.115717,27.464663,1,32,"Sonora","Francisco Javier Mina (Campo 60)","Isabel Aragón","MapRaidMX","2016-02-06",1,"2026-12-28T00:44",3,114618],
+[300040742,"row",-110.096698,27.464582,1,49,"Sonora","Francisco Javier Mina (Campo 60)","","carloslaso","2019-05-18",1,"2026-12-28T00:45",3,114619],
+[298591852,"row",-109.950801,27.493041,20,113,"Sonora","Ciudad Obregón","","velezss","2026-01-26",1,"2026-12-28T00:46",2,114621],
+[298797629,"row",-109.946252,27.492022,20,8,"Sonora","Ciudad Obregón","","velezss","2026-01-26",1,"2026-12-28T00:46",2,114621],
+[321176250,"row",-109.957213,27.482957,20,54,"Sonora","Ciudad Obregón","","velezss","2026-01-26",1,"2026-12-28T00:46",2,114621],
+[321430297,"row",-109.944871,27.482397,20,69,"Sonora","Ciudad Obregón","","velezss","2026-01-26",1,"2026-12-28T00:46",2,114621],
+[484389576,"row",-109.947487,27.511191,1,69,"Sonora","Ciudad Obregón","","carloslaso","2026-09-09",1,"2026-12-28T00:46",3,114621],
+[160149005,"row",-109.918711,27.504337,1,52,"Sonora","Ciudad Obregón","El Toro","velezss","2026-01-24",1,"2026-12-28T00:47",2,114622],
+[160149108,"row",-109.919297,27.50514,1,64,"Sonora","Ciudad Obregón","San Bernardino","velezss","2026-01-27",1,"2026-12-28T00:47",2,114622],
+[160149197,"row",-109.921363,27.504621,1,113,"Sonora","Ciudad Obregón","Hacienda","velezss","2026-01-24",1,"2026-12-28T00:47",2,114622],
+[160149230,"row",-109.921776,27.504619,1,114,"Sonora","Ciudad Obregón","San Alfonso","velezss","2026-01-24",1,"2026-12-28T00:47",2,114622],
+[160149423,"row",-109.922264,27.504617,1,114,"Sonora","Ciudad Obregón","San Fidel","velezss","2026-01-24",1,"2026-12-28T00:47",2,114622],
+[269654272,"row",-109.916717,27.4732,1,17,"Sonora","Ciudad Obregón","Limón","velezss","2026-01-25",1,"2026-12-28T00:47",2,114622],
+[262032936,"row",-109.251724,27.521849,1,16,"Sonora","Quiriego","Del Beso","MapRaidMX","2016-02-09",1,"2026-12-28T00:55",3,114633],
+[458420875,"row",-107.908432,27.505842,1,2458,"Chihuahua","","","editorbcmx","2025-05-09",1,"2026-12-28T01:03",3,114655]
 ]}
