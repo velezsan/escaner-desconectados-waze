@@ -101,10 +101,17 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
+          MINUTOS: ${{ github.event.inputs.minutos || '100' }}
         run: |
+          # 28-dic-2026: si la corrida terminó antes de tiempo (casi siempre porque Waze contestó 429 y pidió
+          # parar; pasó 9 veces entre el 27 y el 28) NO se lanza otra enseguida: sería volver a tocarle la puerta
+          # a Waze sin pausa. Se espera al horario de cada 2 horas. Antes solo se esperaba si duraba menos de 10 min.
+          MINUTOS="${MINUTOS%%.*}"
+          case "$MINUTOS" in ''|*[!0-9]*) MINUTOS=100 ;; esac
+          ESPERADO=$(( MINUTOS * 60 - 300 ))
           DURACION=$(( $(date +%s) - ${INICIO:-0} ))
-          if [ "$DURACION" -lt 600 ]; then
-            echo "La corrida duró ${DURACION}s (menos de 10 min): no se encadena."
+          if [ "$DURACION" -lt "$ESPERADO" ]; then
+            echo "La corrida duró ${DURACION}s y debía durar unos $(( MINUTOS * 60 ))s: terminó antes de tiempo, no se encadena. La siguiente sale con el horario de cada 2 horas."
             exit 0
           fi
           gh workflow run escaneo.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
