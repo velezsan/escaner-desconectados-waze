@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-28T02:56","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6890,"sonda":{"cuando":"2026-12-28T02:55","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1324,"lista":[
+{"actualizado":"2026-12-28T03:50","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6946,"sonda":{"cuando":"2026-12-28T03:49","http":200,"celdas":56},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1327,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1515,5 +1515,8 @@
 [98188692,"row",-110.281145,27.537446,1,4037,"Sonora","","","carloslaso","2019-05-18",1,"2026-12-28T02:29",3,115146],
 [254720993,"row",-109.958964,27.533443,20,76,"Sonora","Ciudad Obregón","","velezss","2026-01-25",1,"2026-12-28T02:33",2,115151],
 [303629687,"row",-109.935682,27.524518,20,63,"Sonora","Ciudad Obregón","","velezss","2026-01-24",1,"2026-12-28T02:33",1,115151],
-[262032936,"row",-109.251724,27.521849,1,16,"Sonora","Quiriego","Del Beso","MapRaidMX","2016-02-09",1,"2026-12-28T02:41",3,115163]
+[262032936,"row",-109.251724,27.521849,1,16,"Sonora","Quiriego","Del Beso","MapRaidMX","2016-02-09",1,"2026-12-28T02:41",3,115163],
+[98183889,"usa",-99.799089,27.514176,1,9167,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-28T03:44",3,115320],
+[98183924,"usa",-99.830734,27.56224,1,6415,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-28T03:44",3,115320],
+[98183933,"usa",-99.818616,27.593636,1,10715,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-28T03:44",3,115320]
 ]}
