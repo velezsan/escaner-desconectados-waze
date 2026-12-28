@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-28T01:15","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6785,"sonda":{"cuando":"2026-12-28T01:15","http":200,"celdas":94},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1319,"lista":[
+{"actualizado":"2026-12-28T02:56","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":6890,"sonda":{"cuando":"2026-12-28T02:55","http":200,"celdas":105},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1324,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1509,5 +1509,11 @@
 [160149423,"row",-109.922264,27.504617,1,114,"Sonora","Ciudad Obregón","San Fidel","velezss","2026-01-24",1,"2026-12-28T00:47",2,114622],
 [269654272,"row",-109.916717,27.4732,1,17,"Sonora","Ciudad Obregón","Limón","velezss","2026-01-25",1,"2026-12-28T00:47",2,114622],
 [262032936,"row",-109.251724,27.521849,1,16,"Sonora","Quiriego","Del Beso","MapRaidMX","2016-02-09",1,"2026-12-28T00:55",3,114633],
-[458420875,"row",-107.908432,27.505842,1,2458,"Chihuahua","","","editorbcmx","2025-05-09",1,"2026-12-28T01:03",3,114655]
+[458420875,"row",-107.908432,27.505842,1,2458,"Chihuahua","","","editorbcmx","2025-05-09",1,"2026-12-28T01:03",3,114655],
+[433806040,"row",-113.938968,27.542111,1,3796,"Baja California Sur","","","editorbcmx","2023-09-12",1,"2026-12-28T02:13",3,115085],
+[433806104,"row",-113.939591,27.524755,1,76,"Baja California Sur","","","editorbcmx","2023-09-12",1,"2026-12-28T02:13",3,115085],
+[98188692,"row",-110.281145,27.537446,1,4037,"Sonora","","","carloslaso","2019-05-18",1,"2026-12-28T02:29",3,115146],
+[254720993,"row",-109.958964,27.533443,20,76,"Sonora","Ciudad Obregón","","velezss","2026-01-25",1,"2026-12-28T02:33",2,115151],
+[303629687,"row",-109.935682,27.524518,20,63,"Sonora","Ciudad Obregón","","velezss","2026-01-24",1,"2026-12-28T02:33",1,115151],
+[262032936,"row",-109.251724,27.521849,1,16,"Sonora","Quiriego","Del Beso","MapRaidMX","2016-02-09",1,"2026-12-28T02:41",3,115163]
 ]}
