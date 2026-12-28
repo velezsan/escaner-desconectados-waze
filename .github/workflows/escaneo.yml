@@ -60,10 +60,15 @@ jobs:
           # 25-dic-2026, 20:46 UTC: con 165 Waze contestó 429 a una lectura pesada (iban 672 en 8 h con 165 y
           # unas 1,850 en las últimas 24 h). El freno funcionó: descanso de 24 h y lo ligero siguió normal.
           # Al regresar se baja a 105, lo último que corrió muchas horas sin rechazo. No subir sin ver un día entero limpio.
-          GIROS_POR_CORRIDA: '105'
+          # 27-dic-2026, 04:00 UTC del 28: con 105 Waze volvió a contestar 429 a una lectura pesada (36 h después de reanudar).
+          # 28-dic-2026: Santiago pide volver a correr ya, con 100, y que un rechazo NO pare 24 h: mejor que se le avise.
+          GIROS_POR_CORRIDA: '100'
+          # Sin descanso largo: si Waze rechaza una lectura pesada, esa corrida ya no intenta otra (lo ligero sigue)
+          # y la corrida siguiente vuelve a probar. El aviso a Santiago sale de revisar 'sonda' en datos/giros.json.
+          GIROS_ENFRIAMIENTO_H: '0'
           # 26-dic-2026: Santiago pidió levantar antes de tiempo el descanso del 25 (llevaba 17 de 24 h).
-          # Solo perdona ese descanso (terminaba a las 20:46 UTC); un rechazo nuevo vuelve a descansar 24 h.
-          GIROS_PERDONAR_PAUSA_HASTA: '2026-12-26T21:00:00Z'
+          # 28-dic-2026: a pedido de Santiago se levanta también el descanso del 27 (terminaba el 29 a las 04:00 UTC).
+          GIROS_PERDONAR_PAUSA_HASTA: '2026-12-29T05:00:00Z'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
