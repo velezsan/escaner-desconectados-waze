@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T03:29","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7239,"sonda":{"cuando":"2026-12-29T03:29","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1359,"lista":[
+{"actualizado":"2026-12-29T05:10","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7339,"sonda":{"cuando":"2026-12-29T05:09","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1362,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1552,5 +1552,8 @@
 [98056256,"row",-105.392402,27.749654,1,12556,"Chihuahua","","","carloslaso","2016-12-11",1,"2026-12-29T02:50",3,116818],
 [308377169,"row",-101.359488,27.737295,1,194,"Coahuila","","","arielorellana","2019-01-28",1,"2026-12-29T03:18",2,116884],
 [309801347,"row",-101.366528,27.738206,1,39,"Coahuila","","","arielorellana","2019-01-28",1,"2026-12-29T03:18",2,116884],
-[374655275,"row",-101.352498,27.74687,1,174,"Coahuila","Las Esperanzas","Emiliano Zapata","Helloworld75","2025-03-05",1,"2026-12-29T03:18",2,116884]
+[374655275,"row",-101.352498,27.74687,1,174,"Coahuila","Las Esperanzas","Emiliano Zapata","Helloworld75","2025-03-05",1,"2026-12-29T03:18",2,116884],
+[255615865,"row",-109.904214,27.800526,1,53,"Sonora","Buenavista","","carloslaso","2016-02-26",1,"2026-12-29T03:54",3,117272],
+[255615866,"row",-109.904215,27.801003,1,52,"Sonora","Buenavista","","carloslaso","2016-02-26",1,"2026-12-29T03:54",3,117272],
+[278863980,"row",-107.637497,27.766887,1,162,"Chihuahua","","","editorbcmx","2025-10-31",1,"2026-12-29T04:09",2,117310]
 ]}
