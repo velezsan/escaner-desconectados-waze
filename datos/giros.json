@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T08:30","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7539,"sonda":{"cuando":"2026-12-29T08:29","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1381,"lista":[
+{"actualizado":"2026-12-29T10:11","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7569,"sonda":{"cuando":"2026-12-29T09:02","http":0,"celdas":30},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1392,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1577,5 +1577,16 @@
 [326997616,"row",-110.924133,27.929237,20,95,"Sonora","Guaymas","","carloslaso","2017-04-26",1,"2026-12-29T07:17",2,118315],
 [259249827,"row",-110.882606,27.92516,1,98,"Sonora","Guaymas","Av. XVI / Aquiles Serdán","carloslaso","2020-10-21",1,"2026-12-29T07:18",2,118316],
 [393439120,"row",-110.875178,27.923784,20,12,"Sonora","","","carloslaso","2020-08-05",1,"2026-12-29T07:18",3,118316],
-[474822221,"row",-106.059235,27.931177,1,475,"Chihuahua","","","editorbcmx","2026-04-07",1,"2026-12-29T08:03",3,118396]
+[474822221,"row",-106.059235,27.931177,1,475,"Chihuahua","","","editorbcmx","2026-04-07",1,"2026-12-29T08:03",3,118396],
+[401704608,"row",-101.54124,27.909901,1,515,"Coahuila","","","arielorellana","2021-03-16",1,"2026-12-29T08:51",3,118471],
+[278998155,"row",-101.523233,27.883844,1,110,"Coahuila","Melchor Múzquiz","Gral. Gustavo Elizondo","Helloworld75","2025-02-24",1,"2026-12-29T08:51",2,118472],
+[279063358,"row",-101.517924,27.889424,1,108,"Coahuila","Melchor Múzquiz","Gral. Gustavo Elizondo","Helloworld75","2025-02-24",1,"2026-12-29T08:51",2,118472],
+[454486975,"row",-101.418183,27.898965,22,90,"Coahuila","Palaú","","arielorellana","2025-02-11",1,"2026-12-29T08:52",3,118473],
+[278133134,"row",-101.308875,27.933018,1,99,"Coahuila","San Juan de Sabinas","Juan Antonio de la Fuenta","velezss","2019-06-03",1,"2026-12-29T08:54",1,118475],
+[278133162,"row",-101.301762,27.932949,1,98,"Coahuila","San Juan de Sabinas","Gral. Cepeda","arielorellana","2021-03-22",1,"2026-12-29T08:54",1,118475],
+[278133166,"row",-101.302289,27.93341,1,100,"Coahuila","San Juan de Sabinas","Padre Mier","velezss","2019-06-03",1,"2026-12-29T08:54",2,118475],
+[278133182,"row",-101.308387,27.933447,1,96,"Coahuila","San Juan de Sabinas","Padre Mier","velezss","2019-06-03",1,"2026-12-29T08:54",2,118475],
+[438539221,"row",-101.175456,27.901162,1,386,"Coahuila","","","arielorellana","2023-12-28",1,"2026-12-29T08:56",3,118477],
+[210169711,"row",-101.158007,27.898305,1,49,"Coahuila","Sabinas","Gral. Cepeda","arielorellana","2023-12-28",1,"2026-12-29T08:57",3,118478],
+[438539116,"row",-101.15767,27.898755,1,71,"Coahuila","Sabinas","Gral. Cepeda","arielorellana","2026-11-08",1,"2026-12-29T08:57",3,118478]
 ]}
