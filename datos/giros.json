@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T00:09","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7039,"sonda":{"cuando":"2026-12-28T23:52","http":0,"celdas":83},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1329,"lista":[
+{"actualizado":"2026-12-29T01:49","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7139,"sonda":{"cuando":"2026-12-29T01:48","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1345,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1520,5 +1520,23 @@
 [98183924,"usa",-99.830734,27.56224,1,6415,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-28T03:44",3,115320],
 [98183933,"usa",-99.818616,27.593636,1,10715,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-28T03:44",3,115320],
 [342884792,"row",-109.963165,27.633127,1,180,"Sonora","Estación Corral","","carloslaso","2018-05-12",1,"2026-12-28T22:41",3,115681],
-[475667534,"row",-105.081323,27.583475,1,52,"Chihuahua","","","editorbcmx","2026-04-26",1,"2026-12-28T23:19",1,115762]
+[475667534,"row",-105.081323,27.583475,1,52,"Chihuahua","","","editorbcmx","2026-04-26",1,"2026-12-28T23:19",1,115762],
+[294899222,"row",-99.888046,27.587882,1,3356,"Nuevo León","","","arielorellana","2021-07-09",1,"2026-12-29T00:14",3,115849],
+[294899223,"row",-99.86672,27.583466,1,1220,"Tamaulipas","","","arielorellana","2021-07-09",1,"2026-12-29T00:14",3,115849],
+[212403371,"usa",-99.665538,27.608328,1,25,"Tamaulipas","","","velezss","2015-04-06",1,"2026-12-29T00:16",3,115853],
+[434102517,"row",-113.944124,27.665126,1,1549,"Baja California Sur","","","editorbcmx","2023-09-19",1,"2026-12-29T00:23",3,116144],
+[434102593,"row",-113.955,27.657373,1,1580,"Baja California Sur","","","editorbcmx","2023-09-19",1,"2026-12-29T00:23",3,116144],
+[434102517,"row",-113.944124,27.665126,1,1549,"Baja California Sur","","","editorbcmx","2023-09-19",1,"2026-12-29T00:24",3,116145],
+[434102593,"row",-113.955,27.657373,1,1580,"Baja California Sur","","","editorbcmx","2023-09-19",1,"2026-12-29T00:24",3,116145],
+[98188781,"row",-113.847113,27.646242,1,4628,"Baja California Sur","","","carloslaso","2016-03-17",1,"2026-12-29T00:26",3,116147],
+[98188802,"row",-113.852538,27.668397,1,8060,"Baja California Sur","","","carloslaso","2016-03-17",1,"2026-12-29T00:26",3,116147],
+[433688857,"row",-113.451637,27.668133,1,1432,"Baja California Sur","","","editorbcmx","2023-09-11",1,"2026-12-29T00:29",3,116153],
+[433688859,"row",-113.443322,27.668714,1,220,"Baja California Sur","","","editorbcmx","2023-09-11",1,"2026-12-29T00:29",3,116153],
+[98056240,"row",-106.097311,27.687171,1,2345,"Chihuahua","","","carloslaso","2015-12-16",1,"2026-12-29T01:06",3,116275],
+[98056241,"row",-106.089583,27.716051,1,5474,"Chihuahua","","","carloslaso","2021-04-21",1,"2026-12-29T01:06",3,116275],
+[459285837,"row",-105.184371,27.671861,1,17,"Chihuahua","Camargo","","editorbcmx","2025-05-24",1,"2026-12-29T01:18",3,116291],
+[475535664,"row",-105.17714,27.656486,1,27,"Chihuahua","Camargo","","editorbcmx","2026-04-23",1,"2026-12-29T01:18",3,116291],
+[476381936,"row",-101.273368,27.648826,1,48,"Coahuila","Nuevo Barroterán","Valle Escondido","velezss","2026-08-03",1,"2026-12-29T01:40",3,116356],
+[476381985,"row",-101.274539,27.642546,1,80,"Coahuila","Minas de Barroterán","","arielorellana","2026-05-12",1,"2026-12-29T01:40",3,116356],
+[476382011,"row",-101.284958,27.660706,1,97,"Coahuila","Minas de Barroterán","","arielorellana","2026-05-12",1,"2026-12-29T01:40",3,116356]
 ]}
