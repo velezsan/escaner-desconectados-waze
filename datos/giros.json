@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T06:50","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7439,"sonda":{"cuando":"2026-12-29T06:49","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1369,"lista":[
+{"actualizado":"2026-12-29T08:30","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7539,"sonda":{"cuando":"2026-12-29T08:29","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1381,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1564,5 +1564,18 @@
 [454967701,"row",-101.530839,27.872317,20,148,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117941],
 [454967873,"row",-101.531469,27.872694,20,18,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117941],
 [454967701,"row",-101.530839,27.872317,20,148,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117942],
-[454967873,"row",-101.531469,27.872694,20,18,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117942]
+[454967873,"row",-101.531469,27.872694,20,18,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117942],
+[330716045,"row",-101.109795,27.872147,1,122,"Coahuila","Sabinas","Aguadulce","arielorellana","2023-08-26",1,"2026-12-29T06:52",3,117948],
+[423722305,"row",-101.135535,27.864276,1,24,"Coahuila","Sabinas","Ignacio Zaragoza","arielorellana","2022-12-18",1,"2026-12-29T06:52",2,117948],
+[330716045,"row",-101.109795,27.872147,1,122,"Coahuila","Sabinas","Aguadulce","arielorellana","2023-08-26",1,"2026-12-29T06:53",3,117949],
+[98183992,"usa",-99.998472,27.799679,1,22294,"Coahuila","","","arielorellana","2021-09-23",1,"2026-12-29T06:58",3,117968],
+[98249988,"usa",-99.971029,27.892896,1,9455,"Coahuila","","","arielorellana","2015-10-16",1,"2026-12-29T06:58",3,117968],
+[98189027,"row",-113.635943,27.922557,1,21304,"Baja California Sur","","","scheibemx","2016-03-16",1,"2026-12-29T07:07",3,118268],
+[302332875,"row",-113.752906,27.898606,1,3606,"Baja California Sur","","","scheibemx","2016-02-12",1,"2026-12-29T07:07",3,118268],
+[161801973,"row",-110.919092,27.925966,20,31,"Sonora","Guaymas","","carloslaso","2021-06-27",1,"2026-12-29T07:17",2,118315],
+[313806213,"row",-110.915574,27.920311,20,10,"Sonora","Guaymas","","carloslaso","2017-03-17",1,"2026-12-29T07:17",2,118315],
+[326997616,"row",-110.924133,27.929237,20,95,"Sonora","Guaymas","","carloslaso","2017-04-26",1,"2026-12-29T07:17",2,118315],
+[259249827,"row",-110.882606,27.92516,1,98,"Sonora","Guaymas","Av. XVI / Aquiles Serdán","carloslaso","2020-10-21",1,"2026-12-29T07:18",2,118316],
+[393439120,"row",-110.875178,27.923784,20,12,"Sonora","","","carloslaso","2020-08-05",1,"2026-12-29T07:18",3,118316],
+[474822221,"row",-106.059235,27.931177,1,475,"Chihuahua","","","editorbcmx","2026-04-07",1,"2026-12-29T08:03",3,118396]
 ]}
