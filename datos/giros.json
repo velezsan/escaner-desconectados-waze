@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T18:33","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":8069,"sonda":{"cuando":"2026-12-29T18:32","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1438,"lista":[
+{"actualizado":"2026-12-29T20:13","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":8169,"sonda":{"cuando":"2026-12-29T20:12","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1458,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1638,5 +1638,25 @@
 [98235007,"row",-114.007267,28.180295,1,1514,"Baja California","","","carloslaso","2013-09-13",1,"2026-12-29T18:20",3,120913],
 [98235034,"row",-114.04168,28.225675,1,10893,"Baja California","","","carloslaso","2019-01-24",1,"2026-12-29T18:20",3,120913],
 [98235007,"row",-114.007267,28.180295,1,1514,"Baja California","","","carloslaso","2013-09-13",1,"2026-12-29T18:21",3,120914],
-[98235034,"row",-114.04168,28.225675,1,10893,"Baja California","","","carloslaso","2019-01-24",1,"2026-12-29T18:21",3,120914]
+[98235034,"row",-114.04168,28.225675,1,10893,"Baja California","","","carloslaso","2019-01-24",1,"2026-12-29T18:21",3,120914],
+[284781335,"row",-110.588092,28.188062,1,106,"Sonora","Nicolás Bravo (Guaymas)","Francisco I. Madero","carloslaso","2016-02-24",1,"2026-12-29T18:39",3,120971],
+[350052562,"row",-108.272908,28.189128,1,729,"Chihuahua","Huajumar (San Isidro Huajumar)","","blakviper","2018-01-30",1,"2026-12-29T19:00",2,121009],
+[241152514,"row",-108.223564,28.215247,1,94,"Chihuahua","Baquiriachi","","carloslaso","2017-11-07",1,"2026-12-29T19:01",3,121010],
+[241384200,"row",-107.330601,28.2033,1,43,"Chihuahua","Temechi","Ampliación","velezss","2026-04-11",1,"2026-12-29T19:07",3,121025],
+[241384323,"row",-107.330978,28.202708,1,146,"Chihuahua","Temechi","Ampliación","velezss","2026-04-11",1,"2026-12-29T19:07",3,121025],
+[253853898,"row",-105.553698,28.188368,1,20,"Chihuahua","Santa Cruz de Rosales","Jalisco","editorbcmx","2025-11-24",1,"2026-12-29T19:27",3,121054],
+[178978046,"row",-105.485091,28.185465,1,96,"Chihuahua","Delicias","Av. 16 Pte.","carloslaso","2021-03-20",1,"2026-12-29T19:30",2,121056],
+[178978055,"row",-105.484543,28.185957,1,97,"Chihuahua","Delicias","Av. 15 Pte.","carloslaso","2021-03-20",1,"2026-12-29T19:30",2,121056],
+[206338923,"row",-105.481293,28.210571,1,11,"Chihuahua","Delicias","","juanfelipep","2018-07-16",1,"2026-12-29T19:30",3,121056],
+[206338927,"row",-105.480753,28.209727,1,11,"Chihuahua","Delicias","Calle 21 Norte","juanfelipep","2018-07-16",1,"2026-12-29T19:30",3,121056],
+[263842192,"row",-105.485813,28.197057,1,27,"Chihuahua","Delicias","Calle 13 Pte.","juanfelipep","2018-07-15",1,"2026-12-29T19:30",2,121056],
+[263843080,"row",-105.478166,28.197807,1,148,"Chihuahua","Delicias","Calle 8 Pte.","editorbcmx","2018-06-07",1,"2026-12-29T19:30",2,121056],
+[263846398,"row",-105.476258,28.205265,4,18,"Chihuahua","","","juanfelipep","2018-07-16",4,"2026-12-29T19:30",3,121056],
+[264075298,"row",-105.478789,28.204271,1,58,"Chihuahua","Delicias","Calle 13 .5 Norte","velezss","2026-04-08",1,"2026-12-29T19:30",2,121056],
+[264084588,"row",-105.439232,28.197831,1,44,"Chihuahua","Delicias","Ciprés de Hawson","velezss","2026-08-03",1,"2026-12-29T19:30",3,121056],
+[264133842,"row",-105.451902,28.197088,1,67,"Chihuahua","Delicias","","juanfelipep","2018-07-13",1,"2026-12-29T19:30",2,121056],
+[368958950,"row",-105.487326,28.187443,1,34,"Chihuahua","Delicias","Av. 16 Pte.","arielorellana","2019-01-09",1,"2026-12-29T19:30",3,121056],
+[467766076,"row",-105.471444,28.202099,1,53,"Chihuahua","Delicias","Calle 7 Norte","velezss","2026-04-08",1,"2026-12-29T19:30",2,121056],
+[467132815,"row",-100.715093,28.21472,1,18,"Coahuila","Villa Unión","Melchor Múzquiz","arielorellana","2025-10-29",1,"2026-12-29T20:06",3,121135],
+[467137320,"row",-100.730927,28.215355,17,56,"Coahuila","Villa Unión","","arielorellana","2025-10-29",1,"2026-12-29T20:06",3,121135]
 ]}
