@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-29T05:10","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7339,"sonda":{"cuando":"2026-12-29T05:09","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1362,"lista":[
+{"actualizado":"2026-12-29T06:50","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":7439,"sonda":{"cuando":"2026-12-29T06:49","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1369,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1555,5 +1555,14 @@
 [374655275,"row",-101.352498,27.74687,1,174,"Coahuila","Las Esperanzas","Emiliano Zapata","Helloworld75","2025-03-05",1,"2026-12-29T03:18",2,116884],
 [255615865,"row",-109.904214,27.800526,1,53,"Sonora","Buenavista","","carloslaso","2016-02-26",1,"2026-12-29T03:54",3,117272],
 [255615866,"row",-109.904215,27.801003,1,52,"Sonora","Buenavista","","carloslaso","2016-02-26",1,"2026-12-29T03:54",3,117272],
-[278863980,"row",-107.637497,27.766887,1,162,"Chihuahua","","","editorbcmx","2025-10-31",1,"2026-12-29T04:09",2,117310]
+[278863980,"row",-107.637497,27.766887,1,162,"Chihuahua","","","editorbcmx","2025-10-31",1,"2026-12-29T04:09",2,117310],
+[98183991,"row",-99.90682,27.805636,1,3259,"Coahuila","","","arielorellana","2021-07-09",1,"2026-12-29T05:16",3,117438],
+[231428809,"row",-109.371239,27.845543,1,52,"Sonora","Rosario","Cuauhtemoc Cárdenas Solórzano","MapRaidMX","2016-02-07",1,"2026-12-29T05:40",3,117811],
+[454127468,"row",-101.534282,27.87179,1,99,"Coahuila","Melchor Múzquiz","","arielorellana","2025-02-10",1,"2026-12-29T06:46",3,117941],
+[454127474,"row",-101.534752,27.872182,1,100,"Coahuila","Melchor Múzquiz","","arielorellana","2025-02-10",1,"2026-12-29T06:46",3,117941],
+[454137334,"row",-101.534075,27.877077,1,63,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-04",1,"2026-12-29T06:46",3,117941],
+[454967701,"row",-101.530839,27.872317,20,148,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117941],
+[454967873,"row",-101.531469,27.872694,20,18,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117941],
+[454967701,"row",-101.530839,27.872317,20,148,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117942],
+[454967873,"row",-101.531469,27.872694,20,18,"Coahuila","Melchor Múzquiz","","Helloworld75","2025-02-19",1,"2026-12-29T06:46",3,117942]
 ]}
