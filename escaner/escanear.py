@@ -107,6 +107,8 @@ RITMO = float(os.environ.get("SEG_ENTRE_PETICIONES", "8") or 8)
 FRANJA_GRADOS = 0.6
 PAIS_MX = 145            # el número de México en Waze
 MARCA_CADA_SEG = float(os.environ.get("MARCA_CADA_SEG", "300"))   # cada cuánto se apunta por dónde va
+# Las flechas rojas (lectura pesada) llevan su propio cursor: también se apunta por dónde van, para su mapa.
+G_MARCA_CADA_SEG = float(os.environ.get("G_MARCA_CADA_SEG", "1800"))
 VACIAS_CADA = 5          # una celda sin segmentos se vuelve a mirar cada tantas vueltas
 MAX_FALLOS_SEGUIDOS = 8
 
@@ -153,6 +155,62 @@ def marcar(e, cursor=None):
         marcas[-1] = nueva          # sin avance (p. ej. corridas bloqueadas): no se amontonan
     else:
         marcas.append(nueva)
+
+
+def marcar_g(e):
+    """Lo mismo que marcar(), pero para el cursor de las flechas rojas: [celda del orden, minuto].
+    Ese cursor da la vuelta solo (al llegar al final sigue en 0), así que no lleva número de vuelta;
+    se guardan las marcas de la última vuelta completa y lo más viejo se va borrando."""
+    g = e.get("g_cursor")
+    if not isinstance(g, int):
+        return
+    marcas = e.setdefault("g_marcas", [])
+    nueva = [g, minuto()]
+    if len(marcas) >= 2 and marcas[-1][0] == g and marcas[-2][0] == g:
+        marcas[-1] = nueva          # sin avance (descanso, rechazo): no se amontonan
+    else:
+        marcas.append(nueva)
+    recortar_g(marcas, len(e["orden"]))
+
+
+def recortar_g(marcas, n):
+    """Quita del principio las marcas que ya quedaron tapadas por una vuelta más nueva."""
+    avance = sum((b[0] - a[0]) % n for a, b in zip(marcas, marcas[1:]))
+    while len(marcas) > 2 and avance - (marcas[1][0] - marcas[0][0]) % n >= n:
+        avance -= (marcas[1][0] - marcas[0][0]) % n
+        del marcas[0]
+
+
+def sembrar_g_marcas(e, giros):
+    """Una sola vez: arma las marcas de lo que las flechas rojas ya recorrieron antes de que
+    existieran, con lo que sí quedó guardado: cada segmento con flecha roja trae la celda y la
+    hora en que se leyó. Entre dos lecturas separadas por más de 3 h (un descanso) las celdas
+    de en medio se apuntan con la hora vieja, para no presumir de más recientes."""
+    orden = e["orden"]
+    g = e.get("g_cursor")
+    if not isinstance(g, int):
+        return []
+    lugar = {c: i for i, c in enumerate(orden)}
+    puntos = sorted((minuto(regs[0][12]), lugar[c]) for c, regs in giros.items() if regs and c in lugar)
+    marcas, ult = [], None
+    for t, p in puntos:
+        if ult is None:
+            marcas.append([p, t])
+        elif t - ult[0] > 180 and p != ult[1]:
+            marcas.append([p, ult[0] + 1])
+        marcas.append([(p + 1) % len(orden), t])
+        ult = (t, (p + 1) % len(orden))
+    fin = minuto((e.get("giros_sonda") or {}).get("cuando")) if e.get("giros_sonda") else minuto()
+    if not marcas or marcas[-1][0] != g:
+        marcas.append([g, max(fin, marcas[-1][1] if marcas else fin)])
+    # adelgazar: basta una marca cada 20 minutos (se respetan los saltos de un descanso)
+    delgadas = []
+    for i, m in enumerate(marcas):
+        if (i in (0, len(marcas) - 1) or m[1] - delgadas[-1][1] >= 20
+                or marcas[i + 1][1] - m[1] > 180 or m[1] - marcas[i - 1][1] > 180):
+            delgadas.append(m)
+    recortar_g(delgadas, len(orden))
+    return delgadas
 
 
 def distancia_a_frontera(lon, lat):
@@ -681,6 +739,8 @@ def publicar(e, estados_mx):
             "actualizado": ahora_iso(), "bbox": BBOX_MX, "celda": CELDA, "cols": COLS, "filas": FILAS,
             "vuelta": e["vuelta"], "cursor": hechas, "total": len(e["orden"]),
             "marcas": e.get("marcas", []),
+            # las flechas rojas van aparte: por dónde va su cursor y sus marcas [celda del orden, minuto]
+            "g_cursor": e.get("g_cursor"), "g_marcas": e.get("g_marcas", []),
         }, f, separators=(",", ":"))
 
 
@@ -708,6 +768,13 @@ def main():
         e["marcas"].append([e["vuelta"], 0, minuto(e.get("empezo"))])
     marcar(e)
     ultima_marca = time.time()
+    if not isinstance(e.get("g_cursor"), int):
+        e["g_cursor"] = e["cursor"] % len(orden)   # arranque en limpio: empieza donde va el barrido
+    if "g_marcas" not in e:
+        e["g_marcas"] = sembrar_g_marcas(e, giros)
+        log(f"Flechas rojas: se arman {len(e['g_marcas'])} marcas para el mapa con lo ya recorrido.")
+    marcar_g(e)
+    ultima_marca_g = time.time()
     # celda vacía -> en qué vuelta se vio vacía
     vacias = leer_json(MEM_VACIAS, {}) if MEM_VACIAS else {}
     if vacias.get("malla") != malla:
@@ -748,6 +815,9 @@ def main():
             pet_al_giro = cuenta["pet"]
             giros_hechos += r["celdas"]
             sonda = {"cuando": r["cuando"], "http": r["http"], "celdas": giros_hechos}
+            if time.time() - ultima_marca_g >= G_MARCA_CADA_SEG or r["http"] != 200:
+                marcar_g(e)
+                ultima_marca_g = time.time()
             if r["http"] != 200 or r["celdas"] == 0:
                 giros_tope = 0          # en esta corrida ya no se intenta otra
                 if r["http"] in (401, 403, 429):
@@ -824,6 +894,7 @@ def main():
                 f"{sum(len(v) for v in giros.values())}; lecturas pesadas: {giros_hechos}")
     log(f"Fin de la corrida: {motivo}. {hechas} celdas, {cuenta['pet']} peticiones.")
     marcar(e)
+    marcar_g(e)
     if sonda:
         e["giros_sonda"] = sonda
         if sonda["http"] == 200:
