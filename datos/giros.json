@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-30T11:16","malla":[530,305,0.06],"vuelta":2,"celdas_total":49790,"celdas_revisadas":9069,"sonda":{"cuando":"2026-12-30T11:15","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1599,"lista":[
+{"actualizado":"2026-12-30T12:56","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9169,"sonda":{"cuando":"2026-12-30T12:55","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1608,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1816,5 +1816,14 @@
 [378382075,"row",-106.058245,28.658926,20,187,"Chihuahua","Chihuahua","","MapRaidMX","2025-10-07",1,"2026-12-30T11:01",2,125286],
 [406473328,"row",-106.07821,28.664744,20,102,"Chihuahua","Chihuahua","","MapRaidMX","2025-10-07",1,"2026-12-30T11:01",2,125286],
 [357561348,"row",-106.009012,28.672833,1,131,"Chihuahua","Chihuahua","","velezss","2026-04-11",1,"2026-12-30T11:02",2,125287],
-[443633778,"row",-105.951785,28.661495,1,30,"Chihuahua","Chihuahua","Sol de Sirius","MapRaidMX","2025-10-15",1,"2026-12-30T11:03",1,125288]
+[443633778,"row",-105.951785,28.661495,1,30,"Chihuahua","Chihuahua","Sol de Sirius","MapRaidMX","2025-10-15",1,"2026-12-30T11:03",1,125288],
+[98235084,"row",-113.955369,28.703646,1,17676,"Baja California","","","carloslaso","2015-04-05",1,"2026-12-30T11:43",3,125686],
+[98282488,"row",-111.608783,28.731115,1,4449,"Sonora","","","MapRaidMX","2016-02-07",1,"2026-12-30T11:54",3,125724],
+[98282512,"row",-111.58625,28.738998,1,1766,"Sonora","","","carloslaso","2015-01-27",1,"2026-12-30T11:54",3,125724],
+[248873529,"row",-111.474186,28.738076,1,96,"Sonora","","","carloslaso","2019-11-26",1,"2026-12-30T11:56",2,125726],
+[198376353,"row",-106.160554,28.769132,1,99,"Chihuahua","Chihuahua","Río Sava","velezss","2026-04-06",1,"2026-12-30T12:49",2,125814],
+[208760584,"row",-106.145011,28.748649,1,215,"Chihuahua","Chihuahua","Árbol Santo","velezss","2026-07-07",2,"2026-12-30T12:50",3,125815],
+[208760736,"row",-106.143665,28.749069,1,63,"Chihuahua","Chihuahua","Árbol Santo","velezss","2026-07-07",2,"2026-12-30T12:50",3,125815],
+[369350490,"row",-106.128286,28.722757,20,23,"Chihuahua","Chihuahua","","MapRaidMX","2025-10-06",2,"2026-12-30T12:50",2,125815],
+[468207922,"row",-105.983497,28.779084,1,134,"Chihuahua","","","editorbcmx","2025-11-22",1,"2026-12-30T12:52",3,125817]
 ]}
