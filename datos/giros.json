@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-30T14:36","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9269,"sonda":{"cuando":"2026-12-30T14:36","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1618,"lista":[
+{"actualizado":"2026-12-30T16:17","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9369,"sonda":{"cuando":"2026-12-30T16:16","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1623,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1835,5 +1835,11 @@
 [257589647,"row",-111.500719,28.816814,1,1398,"Sonora","","","carloslaso","2016-06-26",1,"2026-12-30T13:58",3,126255],
 [431784919,"row",-108.937763,28.808976,1,14,"Sonora","","","carloslaso","2023-07-16",1,"2026-12-30T14:26",3,126298],
 [431785030,"row",-108.938564,28.808205,1,250,"Sonora","","","carloslaso","2023-07-16",1,"2026-12-30T14:26",3,126298],
-[459140425,"row",-107.467145,28.822436,1,131,"Chihuahua","Ejido Venustiano Carranza (Teseachi)","","editorbcmx","2025-05-22",1,"2026-12-30T14:36",3,126323]
+[459140425,"row",-107.467145,28.822436,1,131,"Chihuahua","Ejido Venustiano Carranza (Teseachi)","","editorbcmx","2025-05-22",1,"2026-12-30T14:36",3,126323],
+[486948161,"row",-106.176834,28.842293,1,163,"Chihuahua","Ejido Nuevo Sacramento","","JadPort","2026-11-11",1,"2026-12-30T14:54",3,126344],
+[468207922,"row",-105.983497,28.779084,1,134,"Chihuahua","","","editorbcmx","2025-11-22",1,"2026-12-30T14:57",3,126347],
+[98282645,"row",-110.69989,28.889542,1,6824,"Sonora","","","carloslaso","2016-01-19",1,"2026-12-30T15:54",3,126798],
+[248120514,"row",-109.168307,28.86432,1,36,"Sonora","Bámori","","MapRaidMX","2016-02-07",1,"2026-12-30T16:11",1,126824],
+[248120518,"row",-109.168226,28.864528,1,13,"Sonora","Bámori","","MapRaidMX","2016-02-07",1,"2026-12-30T16:11",2,126824],
+[248120594,"row",-109.168476,28.864502,1,45,"Sonora","Bámori","","MapRaidMX","2016-02-07",1,"2026-12-30T16:11",3,126824]
 ]}
