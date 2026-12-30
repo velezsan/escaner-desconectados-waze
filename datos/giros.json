@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-30T12:56","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9169,"sonda":{"cuando":"2026-12-30T12:55","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1608,"lista":[
+{"actualizado":"2026-12-30T14:36","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9269,"sonda":{"cuando":"2026-12-30T14:36","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1618,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1825,5 +1825,15 @@
 [208760584,"row",-106.145011,28.748649,1,215,"Chihuahua","Chihuahua","Árbol Santo","velezss","2026-07-07",2,"2026-12-30T12:50",3,125815],
 [208760736,"row",-106.143665,28.749069,1,63,"Chihuahua","Chihuahua","Árbol Santo","velezss","2026-07-07",2,"2026-12-30T12:50",3,125815],
 [369350490,"row",-106.128286,28.722757,20,23,"Chihuahua","Chihuahua","","MapRaidMX","2025-10-06",2,"2026-12-30T12:50",2,125815],
-[468207922,"row",-105.983497,28.779084,1,134,"Chihuahua","","","editorbcmx","2025-11-22",1,"2026-12-30T12:52",3,125817]
+[468207922,"row",-105.983497,28.779084,1,134,"Chihuahua","","","editorbcmx","2025-11-22",1,"2026-12-30T12:52",3,125817],
+[447875049,"row",-101.082898,28.762367,1,1877,"Coahuila","","","arielorellana","2024-09-10",1,"2026-12-30T13:33",3,125899],
+[98234740,"row",-114.319273,28.811513,1,6979,"Baja California","","","arturoae","2016-02-20",1,"2026-12-30T13:42",3,126209],
+[98234741,"row",-114.263154,28.766893,1,9951,"Baja California","","","arturoae","2016-02-20",1,"2026-12-30T13:42",3,126209],
+[98235109,"row",-114.232988,28.777256,1,12362,"Baja California","","","arturoae","2016-02-20",1,"2026-12-30T13:42",3,126209],
+[248634345,"row",-111.946547,28.828258,1,10,"Sonora","Bahía de Kino","","carloslaso","2017-04-13",1,"2026-12-30T13:51",2,126248],
+[257589646,"row",-111.505829,28.82315,1,1195,"Sonora","","","carloslaso","2016-06-26",1,"2026-12-30T13:58",3,126255],
+[257589647,"row",-111.500719,28.816814,1,1398,"Sonora","","","carloslaso","2016-06-26",1,"2026-12-30T13:58",3,126255],
+[431784919,"row",-108.937763,28.808976,1,14,"Sonora","","","carloslaso","2023-07-16",1,"2026-12-30T14:26",3,126298],
+[431785030,"row",-108.938564,28.808205,1,250,"Sonora","","","carloslaso","2023-07-16",1,"2026-12-30T14:26",3,126298],
+[459140425,"row",-107.467145,28.822436,1,131,"Chihuahua","Ejido Venustiano Carranza (Teseachi)","","editorbcmx","2025-05-22",1,"2026-12-30T14:36",3,126323]
 ]}
