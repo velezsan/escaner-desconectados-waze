@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-30T17:57","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9469,"sonda":{"cuando":"2026-12-30T17:56","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1633,"lista":[
+{"actualizado":"2026-12-30T19:37","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9570,"sonda":{"cuando":"2026-12-30T19:36","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1638,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -1853,5 +1853,10 @@
 [328117420,"row",-111.061687,28.95953,1,46,"Sonora","Haciendas Real del Catorce","Real de Frutos","velezss","2026-08-03",1,"2026-12-30T17:40",1,127323],
 [328117422,"row",-111.060934,28.9597,1,21,"Sonora","Haciendas Real del Catorce","","carloslaso","2017-03-11",1,"2026-12-30T17:40",1,127323],
 [328117432,"row",-111.061136,28.959734,1,20,"Sonora","Haciendas Real del Catorce","","carloslaso","2017-03-11",1,"2026-12-30T17:40",2,127323],
-[328117547,"row",-111.061563,28.957922,1,13,"Sonora","Haciendas Real del Catorce","","carloslaso","2017-03-11",1,"2026-12-30T17:40",3,127323]
+[328117547,"row",-111.061563,28.957922,1,13,"Sonora","Haciendas Real del Catorce","","carloslaso","2017-03-11",1,"2026-12-30T17:40",3,127323],
+[98281569,"row",-109.818226,28.912023,1,5648,"Sonora","","","blakviper","2014-03-23",1,"2026-12-30T18:02",3,127343],
+[98282686,"row",-109.877595,28.925137,1,10885,"Sonora","","","blakviper","2014-03-23",1,"2026-12-30T18:02",3,127343],
+[98057958,"row",-106.285717,28.944417,1,1910,"Chihuahua","","","anime_imir","2019-01-10",1,"2026-12-30T18:32",1,127402],
+[453464910,"row",-104.605801,28.960099,1,417,"Chihuahua","","","editorbcmx","2025-01-21",1,"2026-12-30T18:49",3,127430],
+[435443435,"row",-118.275457,29.022217,1,813,"Baja California","","","editorbcmx","2023-10-12",1,"2026-12-30T19:13",2,127732]
 ]}
