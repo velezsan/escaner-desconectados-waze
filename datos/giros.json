@@ -1,4 +1,4 @@
-{"actualizado":"2026-12-31T00:38","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9872,"sonda":{"cuando":"2026-12-31T00:37","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":2197,"lista":[
+{"actualizado":"2026-12-31T01:31","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":9924,"sonda":{"cuando":"2026-12-31T01:30","http":200,"celdas":52},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":2204,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -2430,5 +2430,12 @@
 [98250654,"usa",-100.752312,29.108375,8,12792,"Coahuila","","","carloslaso","2016-05-24",1,"2026-12-31T00:35",3,129083],
 [98250655,"usa",-100.854888,29.157556,1,10153,"Coahuila","","","arielorellana","2015-02-24",1,"2026-12-31T00:35",3,129083],
 [98250654,"usa",-100.752312,29.108375,8,12792,"Coahuila","","","carloslaso","2016-05-24",1,"2026-12-31T00:36",3,129084],
-[98250655,"usa",-100.854888,29.157556,1,10153,"Coahuila","","","arielorellana","2015-02-24",1,"2026-12-31T00:36",3,129084]
+[98250655,"usa",-100.854888,29.157556,1,10153,"Coahuila","","","arielorellana","2015-02-24",1,"2026-12-31T00:36",3,129084],
+[198612855,"row",-110.998212,29.143894,20,23,"Sonora","Hermosillo","","carloslaso","2018-07-17",1,"2026-12-31T00:55",2,129444],
+[257875076,"row",-111.001236,29.166783,17,32,"Sonora","Hermosillo","De los Zarapez","carloslaso","2026-05-13",1,"2026-12-31T00:55",3,129444],
+[241186554,"row",-110.880082,29.142192,1,116,"Sonora","El Tazajal","Profesora Plutarca Cruz","carloslaso","2017-03-11",1,"2026-12-31T00:57",1,129446],
+[430608437,"row",-110.875567,29.142343,1,770,"Sonora","","","carloslaso","2023-06-10",1,"2026-12-31T00:57",2,129446],
+[181897893,"row",-109.72684,29.196039,1,2847,"Sonora","Nuevo Tepupa","Camino a Tebonchi","carloslaso","2018-05-12",1,"2026-12-31T01:13",2,129465],
+[184637282,"row",-109.617212,29.197992,1,768,"Sonora","","","carloslaso","2016-02-26",1,"2026-12-31T01:15",1,129467],
+[300577745,"row",-109.616633,29.201243,1,16,"Sonora","Nuevo Suaqui","","carloslaso","2016-02-26",1,"2026-12-31T01:15",2,129467]
 ]}
