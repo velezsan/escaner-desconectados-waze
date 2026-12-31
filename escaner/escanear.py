@@ -96,6 +96,12 @@ GIROS_ENFRIAMIENTO_H = float(os.environ.get("GIROS_ENFRIAMIENTO_H", "24") or 24)
 # eran 12). Desde entonces, una celda que salga con tantas o más que este número no se cree a la primera:
 # se vuelve a leer en la siguiente lectura pesada y solo se guarda lo que salga en las DOS. 0 = sin revisar.
 GIROS_SOSPECHA = int(os.environ.get("GIROS_SOSPECHA", "30") or 0)
+# La causa de lo de Hermosillo (encontrada el 30-dic-2026 pidiendo la misma celda de dos tamaños): Waze
+# corta la lista de giros ("connections") de una respuesta cuando pasa de unos 50,000. Con 50,229 giros
+# listados faltaban cientos y salían 511 flechas rojas falsas; la misma zona pedida un poco más chica
+# (45,436 giros) venía completa y daba 12. Por eso, si una lectura pesada trae tantos o más giros que
+# este número, no se usa: la celda se parte en cuatro y se pide cada pedazo. 0 = no revisar.
+TOPE_GIROS_RESPUESTA = int(os.environ.get("TOPE_GIROS_RESPUESTA", "47000") or 0)
 # Celdas (número de celda, separadas por coma) que hay que volver a leer cuanto antes, por ejemplo para
 # limpiar una lectura mala. Se hacen una sola vez y cuentan dentro de las lecturas pesadas de la corrida.
 GIROS_REPASAR = os.environ.get("GIROS_REPASAR", "").strip()
@@ -347,22 +353,39 @@ def pedir(sesion, env, bbox, tipos=None):
     return data
 
 
+def giros_listados(data):
+    """Cuántos giros trae una respuesta en "connections" (permitidos o no)."""
+    con = data.get("connections") if isinstance(data, dict) else None
+    if not isinstance(con, dict):
+        return 0
+    return sum(len(v) for v in con.values() if isinstance(v, dict))
+
+
 def pedir_partiendo(sesion, env, bbox, cuenta, prof=0, tipos=None):
-    """Pide un bbox; si Waze dice que es muy grande, lo parte en cuatro. Devuelve respuestas."""
+    """Pide un bbox; si Waze dice que es muy grande, lo parte en cuatro. Devuelve respuestas.
+
+    En la lectura pesada también se parte cuando la respuesta trae tantos giros que Waze
+    pudo haber cortado la lista (ver TOPE_GIROS_RESPUESTA): una lista cortada pinta flechas
+    rojas donde no las hay."""
     try:
         d = pedir(sesion, env, bbox, tipos)
-        cuenta["pet"] += 1
-        return [d]
     except AreaGrande:
-        cuenta["pet"] += 1
-        if prof >= 4:
-            return []
-        x1, y1, x2, y2 = bbox
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        out = []
-        for sub in ([x1, y1, mx, my], [mx, y1, x2, my], [x1, my, mx, y2], [mx, my, x2, y2]):
-            out.extend(pedir_partiendo(sesion, env, sub, cuenta, prof + 1, tipos))
-        return out
+        d = None
+    cuenta["pet"] += 1
+    if d is not None:
+        n_giros = giros_listados(d) if tipos == TIPOS_TODOS and TOPE_GIROS_RESPUESTA > 0 else 0
+        if TOPE_GIROS_RESPUESTA <= 0 or n_giros < TOPE_GIROS_RESPUESTA:
+            return [d]
+        log(f"Giros: la respuesta trae {n_giros} giros listados y Waze corta cerca de 50,000; "
+            f"se parte en cuatro (nivel {prof + 1}).")
+    if prof >= 4:
+        return []
+    x1, y1, x2, y2 = bbox
+    mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+    out = []
+    for sub in ([x1, y1, mx, my], [mx, y1, x2, my], [x1, my, mx, y2], [mx, my, x2, y2]):
+        out.extend(pedir_partiendo(sesion, env, sub, cuenta, prof + 1, tipos))
+    return out
 
 
 def objetos(data, clave):
@@ -684,6 +707,7 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
         f, c = divmod(idx, COLS)
         cx, cy = LON1 + (c + .5) * CELDA, LAT1 + (f + .5) * CELDA
         envs = ["row", "usa"] if distancia_a_frontera(cx, cy) < FRANJA_GRADOS else ["row"]
+        pet_antes = cuenta["pet"]
         try:
             por_env = {}
             for env in envs:
@@ -725,6 +749,8 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
             log(f"Giros: la celda {idx} falló {veces} veces seguidas; se suelta y sigue con las demás.")
             break
         e.pop("giros_fallos", None)
+        # una celda que hubo que partir gastó más lecturas pesadas: se descuentan de la dosis
+        resultado["celdas"] += max(0, cuenta["pet"] - pet_antes - len(envs))
         dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
         sello = ahora_iso()
         de_la_celda = []
