@@ -77,7 +77,9 @@ jobs:
           # 30-dic-2026: el centro de Hermosillo (celda 128914) quedó con 511 flechas rojas falsas por una
           # respuesta incompleta de Waze. Se vuelve a leer una vez para limpiarlo. (Cambiar este valor
           # vuelve a pedir el repaso; dejarlo igual no lo repite.)
-          GIROS_REPASAR: '128914'
+          # 30-dic-2026 (noche): la relectura salió otra vez con 511 porque Waze corta la lista de giros en
+          # respuestas muy grandes. Con el escáner ya partiendo esas celdas, se vuelve a pedir el repaso.
+          GIROS_REPASAR: '128914 (segunda vez)'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
