@@ -91,6 +91,14 @@ GIROS_POR_CORRIDA = int(os.environ.get("GIROS_POR_CORRIDA", "1") or 0)
 _cada = os.environ.get("GIROS_CADA_SEG", "").strip()
 GIROS_CADA_SEG = float(_cada) if _cada else None
 GIROS_ENFRIAMIENTO_H = float(os.environ.get("GIROS_ENFRIAMIENTO_H", "24") or 24)
+# 30-dic-2026: Waze entregó el centro de Hermosillo con los giros incompletos y salieron 511 flechas
+# rojas falsas en una sola celda (lo normal en una ciudad grande son 15 a 22; con la respuesta completa
+# eran 12). Desde entonces, una celda que salga con tantas o más que este número no se cree a la primera:
+# se vuelve a leer en la siguiente lectura pesada y solo se guarda lo que salga en las DOS. 0 = sin revisar.
+GIROS_SOSPECHA = int(os.environ.get("GIROS_SOSPECHA", "30") or 0)
+# Celdas (número de celda, separadas por coma) que hay que volver a leer cuanto antes, por ejemplo para
+# limpiar una lectura mala. Se hacen una sola vez y cuentan dentro de las lecturas pesadas de la corrida.
+GIROS_REPASAR = os.environ.get("GIROS_REPASAR", "").strip()
 # Para levantar a mano un descanso que ya está corriendo: fecha y hora UTC (2026-12-26T21:00:00Z).
 # Se perdona el descanso que termine antes de ese momento; uno nuevo (otro rechazo) sí se respeta.
 def _a_epoca(txt):
@@ -656,13 +664,22 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
     resultado = {"cuando": ahora_iso(), "http": 200, "celdas": 0}
     saltadas = 0
     while resultado["celdas"] < tope and saltadas < len(orden):
-        idx = orden[g]
-        vista_vacia = vacias["celdas"].get(str(idx))
-        if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
-            g = (g + 1) % len(orden)        # sin segmentos no hay giros que mirar
-            saltadas += 1
-            e["giros_celdas"] = e.get("giros_celdas", 0) + 1
-            continue
+        # Qué celda toca: primero la que quedó en duda (hay que confirmarla), luego las que se
+        # pidió repasar y, si no hay ninguna, la siguiente del recorrido normal.
+        duda = e.get("giros_duda") if isinstance(e.get("giros_duda"), dict) else None
+        cola = e.get("giros_repasar") if isinstance(e.get("giros_repasar"), list) else []
+        if duda and isinstance(duda.get("celda"), int):
+            idx, modo = duda["celda"], "confirmar"
+        elif cola:
+            idx, modo = cola[0], "repasar"
+        else:
+            idx, modo = orden[g], "normal"
+            vista_vacia = vacias["celdas"].get(str(idx))
+            if vista_vacia is not None and e["vuelta"] - vista_vacia < VACIAS_CADA:
+                g = (g + 1) % len(orden)        # sin segmentos no hay giros que mirar
+                saltadas += 1
+                e["giros_celdas"] = e.get("giros_celdas", 0) + 1
+                continue
         bb = bbox_de(idx)
         f, c = divmod(idx, COLS)
         cx, cy = LON1 + (c + .5) * CELDA, LAT1 + (f + .5) * CELDA
@@ -688,7 +705,26 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
         except Exception as ex:               # red, JSON roto…: se reintenta en la siguiente corrida
             resultado["http"] = 0
             log(f"Giros: la celda {idx} falló: {str(ex)[:120]}")
+            # Una celda que falla siempre no debe atorar a las demás: a la tercera seguida se suelta.
+            fallos = e.get("giros_fallos") if isinstance(e.get("giros_fallos"), dict) else {}
+            veces = fallos.get("n", 0) + 1 if fallos.get("celda") == idx else 1
+            if veces < 3:
+                e["giros_fallos"] = {"celda": idx, "n": veces}
+                break
+            e.pop("giros_fallos", None)
+            if modo == "confirmar":
+                modo = duda.get("origen") if duda.get("origen") in ("normal", "repasar") else "normal"
+                e.pop("giros_duda", None)
+            if modo == "repasar":
+                # se pidió limpiar esta celda y no se pudo releer: lo que había no es de fiar
+                giros.pop(idx, None)
+                e["giros_repasar"] = [c for c in cola if c != idx]
+            else:
+                g = (g + 1) % len(orden)
+                e["giros_celdas"] = e.get("giros_celdas", 0) + 1
+            log(f"Giros: la celda {idx} falló {veces} veces seguidas; se suelta y sigue con las demás.")
             break
+        e.pop("giros_fallos", None)
         dueno = max(envs, key=lambda v: (por_env[v][0], v == "row"))
         sello = ahora_iso()
         de_la_celda = []
@@ -697,12 +733,41 @@ def revisar_giros(e, giros, vacias, sesiones, cuenta, estados_mx, tope):
             if edo:
                 de_la_celda.append([r["id"], r["env"], r["lon"], r["lat"], r["rt"], r["m"], edo, r["ciu"],
                                     r["nom"], r["ed"], r["ef"], r["lk"], sello, r["que"], idx])
+        if modo == "confirmar":
+            # segunda lectura de una celda sospechosa: vale solo lo que salió en las dos
+            antes = duda.get("ids") if isinstance(duda.get("ids"), dict) else {}
+            n_segunda, ambas = len(de_la_celda), []
+            for r in de_la_celda:
+                try:
+                    que = r[13] & int(antes.get(f"{r[1]}:{r[0]}", 0))
+                except (TypeError, ValueError):
+                    que = 0
+                if que:
+                    r[13] = que
+                    ambas.append(r)
+            log(f"Giros: celda {idx} releída. Primera lectura {len(antes)}, segunda {n_segunda}, "
+                f"en las dos {len(ambas)}: se guardan solo esos.")
+            de_la_celda = ambas
+            modo = duda.get("origen") if duda.get("origen") in ("normal", "repasar") else "normal"
+            e.pop("giros_duda", None)
+        elif GIROS_SOSPECHA > 0 and len(de_la_celda) >= GIROS_SOSPECHA:
+            # demasiadas para una sola celda: puede ser una respuesta incompleta de Waze.
+            # No se guarda ni se avanza; la siguiente lectura pesada vuelve a pedir esta celda.
+            e["giros_duda"] = {"celda": idx, "origen": modo, "cuando": sello,
+                               "ids": {f"{r[1]}:{r[0]}": r[13] for r in de_la_celda}}
+            log(f"Giros: la celda {idx} salió con {len(de_la_celda)} giros en rojo; "
+                f"se vuelve a leer antes de creerle.")
+            resultado["celdas"] += 1
+            continue
         if de_la_celda:
             giros[idx] = de_la_celda
         else:
             giros.pop(idx, None)
-        g = (g + 1) % len(orden)
-        e["giros_celdas"] = e.get("giros_celdas", 0) + 1
+        if modo == "repasar":
+            e["giros_repasar"] = [c for c in cola if c != idx]
+        else:
+            g = (g + 1) % len(orden)
+            e["giros_celdas"] = e.get("giros_celdas", 0) + 1
         resultado["celdas"] += 1
     e["g_cursor"] = g
     return resultado
@@ -775,6 +840,12 @@ def main():
         log(f"Flechas rojas: se arman {len(e['g_marcas'])} marcas para el mapa con lo ya recorrido.")
     marcar_g(e)
     ultima_marca_g = time.time()
+    if GIROS_REPASAR and e.get("giros_repasar_pedido") != GIROS_REPASAR:
+        validas = set(orden)
+        pedidas = [int(x) for x in re.split(r"[,\s]+", GIROS_REPASAR) if x.isdigit()]
+        e["giros_repasar"] = [c for c in dict.fromkeys(pedidas) if c in validas]
+        e["giros_repasar_pedido"] = GIROS_REPASAR      # para no repetirlo en cada corrida
+        log(f"Giros: se van a repasar {len(e['giros_repasar'])} celdas pedidas a mano: {e['giros_repasar']}")
     # celda vacía -> en qué vuelta se vio vacía
     vacias = leer_json(MEM_VACIAS, {}) if MEM_VACIAS else {}
     if vacias.get("malla") != malla:
