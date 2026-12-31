@@ -69,6 +69,10 @@ jobs:
           # 26-dic-2026: Santiago pidió levantar antes de tiempo el descanso del 25 (llevaba 17 de 24 h).
           # 28-dic-2026: a pedido de Santiago se levanta también el descanso del 27 (terminaba el 29 a las 04:00 UTC).
           GIROS_PERDONAR_PAUSA_HASTA: '2026-12-29T05:00:00Z'
+          # 30-dic-2026: el centro de Hermosillo (celda 128914) quedó con 511 flechas rojas falsas por una
+          # respuesta incompleta de Waze. Se vuelve a leer una vez para limpiarlo. (Cambiar este valor
+          # vuelve a pedir el repaso; dejarlo igual no lo repite.)
+          GIROS_REPASAR: '128914'
         run: python escaner/escanear.py --minutos "${{ github.event.inputs.minutos || '100' }}"
 
       - name: Guardar la memoria de celdas vacías
