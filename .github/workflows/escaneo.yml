@@ -23,6 +23,11 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Siempre lo último de main, no la versión de cuando se pidió la corrida. El 30-dic-2026 una
+          # corrida del horario esperó en fila detrás de otra, arrancó con el estado viejo y al guardar
+          # chocó con lo que la anterior ya había publicado: se perdieron sus 100 minutos de trabajo.
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
