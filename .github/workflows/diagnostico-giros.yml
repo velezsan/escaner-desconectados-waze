@@ -1,0 +1,30 @@
+name: Diagnóstico de giros (una celda)
+
+# Solo a mano. Pide una celda a Waze igual que el escáner e imprime qué recibe.
+# No guarda nada en el repositorio.
+on:
+  workflow_dispatch:
+    inputs:
+      celda:
+        description: 'Número de celda'
+        default: '128914'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosticar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Preguntar y mostrar
+        env:
+          CELDA: ${{ github.event.inputs.celda || '128914' }}
+        run: cd escaner && python diag_giros.py "$CELDA"
