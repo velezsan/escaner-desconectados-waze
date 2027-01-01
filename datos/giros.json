@@ -1,4 +1,4 @@
-{"actualizado":"2027-01-01T09:22","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":11697,"sonda":{"cuando":"2027-01-01T09:21","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1832,"lista":[
+{"actualizado":"2027-01-01T11:02","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":11797,"sonda":{"cuando":"2027-01-01T11:01","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1837,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -2080,5 +2080,11 @@
 [256579231,"row",-108.936874,30.357675,1,46,"Sonora","Bacerac","Buena Vista","MapRaidMX","2016-02-07",1,"2027-01-01T08:42",3,140078],
 [275372192,"row",-107.876777,30.390277,1,57,"Chihuahua","Nuevo Casas Grandes","Buenaventura","editorbcmx","2025-04-22",1,"2027-01-01T08:51",2,140096],
 [275372193,"row",-107.876381,30.390628,1,52,"Chihuahua","Nuevo Casas Grandes","Buenaventura","editorbcmx","2025-04-22",1,"2027-01-01T08:51",1,140096],
-[457730785,"row",-107.874487,30.391814,1,137,"Chihuahua","Nuevo Casas Grandes","Aeropuerto","carloslaso","2026-08-19",1,"2027-01-01T08:51",3,140096]
+[457730785,"row",-107.874487,30.391814,1,137,"Chihuahua","Nuevo Casas Grandes","Aeropuerto","carloslaso","2026-08-19",1,"2027-01-01T08:51",3,140096],
+[251250502,"row",-111.54213,30.399712,1,41,"Sonora","Trincheras","","carloslaso","2016-02-08",1,"2027-01-01T09:49",3,140565],
+[392721583,"row",-107.91175,30.406327,1,374,"Chihuahua","Nuevo Casas Grandes","","editorbcmx","2026-02-05",1,"2027-01-01T10:12",2,140625],
+[98059237,"row",-106.737801,30.479013,1,9557,"Chihuahua","","","dark_lobito","2016-03-31",1,"2027-01-01T10:22",3,140644],
+[250428266,"row",-112.322373,30.496103,1,127,"Sonora","La Primavera (Caborca)","","MapRaidMX","2016-02-23",1,"2027-01-01T10:54",3,141082],
+[250428423,"row",-112.320653,30.499161,1,130,"Sonora","La Primavera (Caborca)","","MapRaidMX","2016-02-23",1,"2027-01-01T10:54",3,141082],
+[250439508,"row",-112.277456,30.482183,1,114,"Sonora","","","carloslaso","2016-06-26",1,"2027-01-01T10:54",3,141082]
 ]}
