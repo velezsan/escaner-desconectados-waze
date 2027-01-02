@@ -1,4 +1,4 @@
-{"actualizado":"2027-01-02T08:50","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":12080,"sonda":{"cuando":"2027-01-02T08:49","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1859,"lista":[
+{"actualizado":"2027-01-02T10:31","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":12163,"sonda":{"cuando":"2027-01-02T10:14","http":0,"celdas":83},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1873,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -2108,5 +2108,22 @@
 [271196231,"row",-112.056943,30.68374,1,144,"Sonora","","Alfonso Grijalva","MapRaidMX","2016-01-27",1,"2027-01-02T08:32",3,142676],
 [271196884,"row",-112.066356,30.670563,1,200,"Sonora","","Vicente Guerrero","MapRaidMX","2016-01-27",1,"2027-01-02T08:32",3,142676],
 [271196891,"row",-112.068375,30.671084,1,239,"Sonora","","","MapRaidMX","2016-01-27",1,"2027-01-02T08:32",3,142676],
-[348326343,"row",-112.060668,30.678068,1,138,"Sonora","Pitiquito","Principal","carloslaso","2018-01-03",1,"2027-01-02T08:32",2,142676]
+[348326343,"row",-112.060668,30.678068,1,138,"Sonora","Pitiquito","Principal","carloslaso","2018-01-03",1,"2027-01-02T08:32",2,142676],
+[440488089,"row",-115.980103,30.703809,1,137,"Baja California","Vicente Guerrero (San Quintín)","","SkyScraperCityEnsenada","2024-02-18",1,"2027-01-02T09:41",3,143141],
+[98234782,"row",-112.981459,30.727396,1,2167,"Sonora","","","carloslaso","2026-07-28",1,"2027-01-02T09:47",3,143190],
+[98234782,"row",-112.981459,30.727396,1,2167,"Sonora","","","carloslaso","2026-07-28",1,"2027-01-02T09:48",3,143191],
+[444019385,"row",-112.296264,30.70484,1,16,"Sonora","Ampliación Fronteras","","editorbcmx","2024-05-30",1,"2027-01-02T09:59",3,143202],
+[270811782,"row",-112.154885,30.728855,1,73,"Sonora","Caborca","Av. José María Leyva","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
+[270821409,"row",-112.17418,30.700675,1,104,"Sonora","Caborca","Lista Blanca","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
+[270821702,"row",-112.169694,30.702362,1,103,"Sonora","Caborca","De la Calera","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
+[270821834,"row",-112.174415,30.702385,1,103,"Sonora","Caborca","","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
+[271180505,"row",-112.163714,30.737,1,40,"Sonora","Caborca","Av. Santa María","MapRaidMX","2016-01-27",1,"2027-01-02T10:01",2,143204],
+[271188183,"row",-112.162901,30.739409,1,60,"Sonora","Caborca","Av. del Carmen","MapRaidMX","2016-01-27",1,"2027-01-02T10:01",1,143204],
+[271188185,"row",-112.162993,30.739924,1,56,"Sonora","Caborca","Av. del Carmen","MapRaidMX","2016-01-27",1,"2027-01-02T10:01",3,143204],
+[271188187,"row",-112.163083,30.740424,1,56,"Sonora","Caborca","Av. del Carmen","MapRaidMX","2016-01-27",1,"2027-01-02T10:01",2,143204],
+[271188810,"row",-112.15279,30.727697,1,148,"Sonora","Caborca","Callejón Profesor Adalberto Sotelo","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",1,143204],
+[271189683,"row",-112.163997,30.727335,1,126,"Sonora","Caborca","Av. Estaño","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
+[271190709,"row",-112.151683,30.704365,1,51,"Sonora","Caborca","Río Viejo","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",1,143204],
+[271190709,"row",-112.151683,30.704365,1,51,"Sonora","Caborca","Río Viejo","MapRaidMX","2016-02-23",1,"2027-01-02T10:02",1,143205],
+[393438243,"row",-112.131484,30.720333,20,35,"Sonora","","","carloslaso","2020-08-05",1,"2027-01-02T10:02",3,143205]
 ]}
