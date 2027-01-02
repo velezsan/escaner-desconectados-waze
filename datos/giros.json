@@ -1,4 +1,4 @@
-{"actualizado":"2027-01-02T10:31","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":12163,"sonda":{"cuando":"2027-01-02T10:14","http":0,"celdas":83},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1873,"lista":[
+{"actualizado":"2027-01-02T12:11","malla":[530,305,0.06],"vuelta":3,"celdas_total":49790,"celdas_revisadas":12263,"sonda":{"cuando":"2027-01-02T12:10","http":200,"celdas":100},"tipos":{"1":"Calle","2":"Avenida principal","3":"Autopista","4":"Rampa","6":"Carretera mayor","7":"Carretera menor","8":"Terracería","15":"Ferry","17":"Camino privado","20":"Camino de estacionamiento","22":"Callejón"},"campos":["id","env","lon","lat","rt","m","estado","ciudad","nombre","ed","ef","lk","visto","que","celda"],"que":{"1":"Sin salida","2":"Sin entrada","3":"Sin salida ni entrada"},"total":1882,"lista":[
 [97505475,"row",-103.533225,23.787649,1,2557,"Zacatecas","","","netogrimald","2016-06-14",1,"2026-12-21T13:05",3,81868],
 [97505476,"row",-103.531632,23.797256,1,3085,"Zacatecas","","","MEL3FE","2018-11-11",1,"2026-12-21T13:05",3,81868],
 [461296794,"row",-100.312263,23.790357,1,456,"Nuevo León","","","arielorellana","2025-07-02",1,"2026-12-21T13:09",3,81922],
@@ -2125,5 +2125,14 @@
 [271189683,"row",-112.163997,30.727335,1,126,"Sonora","Caborca","Av. Estaño","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",3,143204],
 [271190709,"row",-112.151683,30.704365,1,51,"Sonora","Caborca","Río Viejo","MapRaidMX","2016-02-23",1,"2027-01-02T10:01",1,143204],
 [271190709,"row",-112.151683,30.704365,1,51,"Sonora","Caborca","Río Viejo","MapRaidMX","2016-02-23",1,"2027-01-02T10:02",1,143205],
-[393438243,"row",-112.131484,30.720333,20,35,"Sonora","","","carloslaso","2020-08-05",1,"2027-01-02T10:02",3,143205]
+[393438243,"row",-112.131484,30.720333,20,35,"Sonora","","","carloslaso","2020-08-05",1,"2027-01-02T10:02",3,143205],
+[458717589,"row",-107.940491,30.708209,1,1218,"Chihuahua","","","editorbcmx","2025-05-14",1,"2027-01-02T10:59",3,143275],
+[360006989,"row",-116.02837,30.802292,1,100,"Baja California","Colonia Militar Elpidio Berlanga de León","","SkyScraperCityEnsenada","2019-01-10",1,"2027-01-02T11:21",2,143670],
+[210580908,"row",-112.993577,30.79267,1,59,"Sonora","Álvaro Obregón","Miguel Cárdenas","MapRaidMX","2016-02-23",1,"2027-01-02T11:29",1,143720],
+[210581164,"row",-112.992604,30.792666,1,127,"Sonora","Álvaro Obregón","Miguel Cárdenas","MapRaidMX","2016-02-23",1,"2027-01-02T11:29",2,143720],
+[250454564,"row",-112.86321,30.776046,1,118,"Sonora","Poblado Cerro Blanco","","carloslaso","2016-06-26",1,"2027-01-02T11:31",3,143723],
+[431560543,"row",-112.716735,30.811649,1,118,"Sonora","","","carloslaso","2023-11-02",1,"2027-01-02T11:33",3,143725],
+[431560548,"row",-112.716563,30.812218,1,118,"Sonora","","","carloslaso","2023-11-02",1,"2027-01-02T11:33",3,143725],
+[250486425,"row",-112.526434,30.77043,1,120,"Sonora","Santa Eduwiges (La Cachora)","","carloslaso","2016-06-26",1,"2027-01-02T11:37",3,143728],
+[344551293,"row",-110.86222,30.776198,1,47,"Sonora","Imuris","Teresita Ortiz","carloslaso","2023-11-18",1,"2027-01-02T11:57",3,143756]
 ]}
